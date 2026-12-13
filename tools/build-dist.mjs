@@ -6,7 +6,7 @@
 import { cpSync, rmSync, mkdirSync, existsSync } from 'node:fs';
 
 const OUT = 'dist';
-const INCLUDE = ['index.html', 'css', 'js', 'assets', 'admin', '_headers'];
+const INCLUDE = ['index.html', 'privacidad.html', 'css', 'js', 'assets', 'admin', '_headers'];
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT);

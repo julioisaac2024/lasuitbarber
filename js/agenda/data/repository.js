@@ -46,7 +46,7 @@ export async function createBooking(input) {
       serviceId: service.id, serviceName: service.name, price: service.price, durationMin: service.durationMin,
       date: input.date, time: input.time,
       customerName: cleanName(input.name), customerPhone: normalizePhone(input.phone),
-      captchaToken: input.captchaToken,
+      captchaToken: input.captchaToken, consent: input.consent === true,
     });
     if (!res.ok && res.code === 'INVALID' && res.field) return { ...res, errors: { [res.field]: 'Revisa este dato.' } };
     return res;

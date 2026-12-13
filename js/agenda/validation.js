@@ -13,6 +13,7 @@ export const MESSAGES = Object.freeze({
   nameChars: 'Usa solo letras en tu nombre.',
   phoneEmpty: 'Escribe tu número de WhatsApp.',
   phoneFormat: 'Escribe un celular colombiano de 10 dígitos que empiece por 3.',
+  consent: 'Marca la casilla para autorizar el uso de tus datos.',
 });
 
 export const cleanName = (v) => String(v || '').replace(/\s+/g, ' ').trim();
@@ -51,6 +52,7 @@ export function validateStep(step, s) {
   if (step >= 4) {
     const n = validateName(s.name); if (n) errors.name = n;
     const p = validatePhone(s.phone); if (p) errors.phone = p;
+    if (!s.consent) errors.consent = MESSAGES.consent;
   }
   return { valid: Object.keys(errors).length === 0, errors };
 }

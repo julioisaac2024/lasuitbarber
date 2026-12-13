@@ -13,6 +13,7 @@ export const INITIAL_STATE = Object.freeze({
   time: null,         // 'HH:MM'
   name: '',
   phone: '',
+  consent: false,     // autorización de tratamiento de datos (Ley 1581)
   phase: 'editing',   // 'editing' | 'submitting' | 'done'
   result: null,       // reserva simulada creada
   error: '',

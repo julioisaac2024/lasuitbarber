@@ -70,6 +70,7 @@ export async function insertBooking(record) {
       body: JSON.stringify({
         serviceId: record.serviceId, date: record.date, time: record.time,
         name: record.customerName, phone: record.customerPhone, captchaToken: record.captchaToken || '',
+        consent: record.consent,
       }),
       signal: ctrl.signal,
     });

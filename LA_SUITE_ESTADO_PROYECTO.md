@@ -664,3 +664,8 @@ Cambiar la caducidad (ejemplo 30 min): `update private.settings set pending_ttl_
 
 ### N.10 Publicación
 - Pendiente de completar con el enlace del repositorio y el commit (ver abajo).
+
+## O. AVISO DE DATOS (2026-12-12)
+- `privacidad.html` (política Ley 1581, enlazada desde el pie y el formulario) y casilla de autorización obligatoria en el paso 4 de la agenda. La Edge Function rechaza reservas sin `consent: true`.
+- La autorización no se guarda en una columna propia: se deduce de que la función la exige.
+- El texto es una base: falta que el dueño confirme el nombre legal o NIT del responsable, un correo de contacto y el plazo de conservación.

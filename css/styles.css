@@ -2157,6 +2157,16 @@ em { font-style: normal; }
 .bk-field__error { display: flex; gap: 8px; margin-top: 6px; font-size: 0.86rem; font-weight: 600; line-height: 1.35; color: var(--bk-err); animation: fadeUp 0.25s ease both; }
 .bk-field__error::before { content: ""; flex: none; width: 4px; border-radius: 2px; background: var(--bk-err); }
 .bk-field__error[hidden] { display: none; }
+.bk-consent__label { display: flex; gap: 10px; align-items: flex-start; font-size: 0.86rem; line-height: 1.45; color: var(--text-dim); cursor: pointer; }
+.bk-consent__label input { flex: none; width: 20px; height: 20px; margin-top: 1px; accent-color: var(--yellow); cursor: pointer; }
+.bk-consent__label a, .footer__legal a, .legal a { color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Página legal (privacidad.html) ---------- */
+.legal { max-width: 720px; margin: 0 auto; padding: 48px 20px 80px; line-height: 1.65; color: var(--text-dim); }
+.legal h1 { font-family: var(--font-display); font-weight: 400; font-size: 2.4rem; line-height: 1.05; text-transform: uppercase; color: var(--white); }
+.legal h2 { margin: 30px 0 8px; font-family: var(--font-cond); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white); }
+.legal ul { padding-left: 20px; list-style: disc; }
+.legal p { margin-top: 10px; }
 
 /* ---------- Paso 5 + confirmación: ticket ---------- */
 .bk-ticket { position: relative; max-width: 440px; margin-inline: auto; filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.55)); }

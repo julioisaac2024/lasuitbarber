@@ -73,6 +73,9 @@ Deno.serve(async (req) => {
   const ip = req.headers.get('cf-connecting-ip') ?? req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? null;
   const date = str(body.date, 10);
 
+  // Sin autorización expresa no se guardan datos personales (Ley 1581 de 2012).
+  if (body.consent !== true) return json({ ok: false, code: 'INVALID', field: 'consent' });
+
   try {
     const captchaOk = await verifyCaptcha(str(body.captchaToken, 2048), ip);
     const result = await rpc('create_booking_secure', {

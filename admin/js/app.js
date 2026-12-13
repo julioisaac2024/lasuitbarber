@@ -112,6 +112,7 @@ loginForm.addEventListener('submit', async (e) => {
   if (!email || !password) { loginError('Escribe tu correo y tu contraseña.'); return; }
   loginError('');
   loginBtn.disabled = true;
+  unlockSound();
   try {
     await signIn(email, password);
     loginForm.password.value = '';
@@ -142,6 +143,83 @@ $$('[data-logout]').forEach((b) => b.addEventListener('click', async () => {
   show('login');
 }));
 
+/* ---------- Sonido al entrar una reserva nueva ---------- */
+const soundBtn = $('[data-sound]');
+let audio = null;
+let soundOn = true;
+let watchTimer = 0;
+let lastCreated = null; // fecha de la última reserva conocida
+
+// El navegador solo deja sonar después de un toque del usuario
+function unlockSound() {
+  try { audio ||= new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch { /* sin audio */ }
+}
+function chime() {
+  if (!soundOn || !audio) return;
+  const t = audio.currentTime;
+  [880, 1175, 1568, 880, 1175, 1568].forEach((freq, i) => {
+    const at = t + i * 0.16 + (i > 2 ? 0.25 : 0);
+    const osc = audio.createOscillator();
+    const gain = audio.createGain();
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.0001, at);
+    gain.gain.exponentialRampToValueAtTime(0.4, at + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.4);
+    osc.connect(gain).connect(audio.destination);
+    osc.start(at);
+    osc.stop(at + 0.45);
+  });
+  if (navigator.userActivation?.hasBeenActive !== false) navigator.vibrate?.([200, 100, 200]);
+}
+async function watchNew() {
+  try {
+    const rows = await select('bookings?select=customer_name,status,created_at&order=created_at.desc&limit=10');
+    const since = lastCreated;
+    lastCreated = rows[0]?.created_at || since || '';
+    if (since === null) return; // primera lectura: solo se toma nota
+    const fresh = rows.filter((r) => r.status === 'pending' && r.created_at > since);
+    if (!fresh.length) return;
+    chime();
+    toast(fresh.length === 1 ? `🔔 Reserva nueva de ${fresh[0].customer_name}` : `🔔 ${fresh.length} reservas nuevas`);
+    document.title = '🔔 ¡Reserva nueva!';
+    reload();
+  } catch { /* se reintenta en la siguiente vuelta */ }
+}
+soundBtn.addEventListener('click', () => {
+  soundOn = !soundOn;
+  soundBtn.setAttribute('aria-pressed', String(soundOn));
+  soundBtn.setAttribute('aria-label', soundOn ? 'Silenciar avisos' : 'Activar sonido de avisos');
+  unlockSound();
+  chime(); // al activarlo suena para comprobar el volumen
+});
+document.addEventListener('pointerdown', () => {
+  if (audio?.state === 'suspended') audio.resume();
+  if (document.title.startsWith('🔔')) document.title = 'Panel de administración';
+});
+
+/* ---------- Avisar al cliente que su cita quedó confirmada ---------- */
+function notifyUrl(b) {
+  const text = [
+    '💈 *LA SUITE BARBER STUDIO* 💈',
+    `Hola *${b.customer_name}* 👋`,
+    '✅ Tu cita quedó *confirmada*.',
+    '',
+    `✂️ *Servicio:* ${b.service_name}`,
+    `📅 *Fecha:* ${fmtDay(b.date)}`,
+    `🕒 *Hora:* ${fmtTime(b.slot_start.slice(0, 5))}`,
+    '',
+    '¡Te esperamos! 🙌',
+  ].join('\n');
+  return `https://wa.me/57${b.customer_phone}?text=${encodeURIComponent(text)}`;
+}
+function offerNotify(b) {
+  const box = document.createElement('div');
+  box.className = 'adm-toast adm-notify';
+  box.innerHTML = `<span>Reserva confirmada.</span><a class="adm-btn adm-btn--primary" href="${esc(notifyUrl(b))}" target="_blank" rel="noopener">${ICONS.wa}Avisar a ${esc(b.customer_name.split(' ')[0])}</a><button type="button" class="adm-btn adm-btn--ghost adm-btn--sm">Ahora no</button>`;
+  box.addEventListener('click', (e) => { if (e.target.closest('a, button')) setTimeout(() => box.remove(), 100); });
+  $('[data-toasts]').replaceChildren(box);
+}
+
 /* ---------- Secciones ---------- */
 function setView(view) {
   state.view = view;
@@ -164,7 +242,7 @@ let tickTimer = 0;
 let searchTimer = 0;
 let loadSeq = 0;
 
-function stopTimers() { clearInterval(refreshTimer); clearInterval(tickTimer); }
+function stopTimers() { clearInterval(refreshTimer); clearInterval(tickTimer); clearInterval(watchTimer); }
 
 function openApp() {
   show('app');
@@ -176,6 +254,9 @@ function openApp() {
   // actualización en vivo: solo se vuelve a dibujar si algo cambió
   refreshTimer = setInterval(() => { if (!document.hidden) reload(); }, 8000);
   tickTimer = setInterval(tickCountdowns, 1000);
+  lastCreated = null;
+  watchNew();
+  watchTimer = setInterval(watchNew, 10000); // también con la pestaña en segundo plano
 }
 
 function query() {
@@ -299,6 +380,7 @@ function card(b, i) {
       </div>
       ${b.status === 'cancelled' && b.cancel_reason ? `<p class="bk__note">Motivo: ${esc(b.cancel_reason)}</p>` : ''}
       <div class="bk__actions">
+        ${b.status === 'confirmed' && startOf(b) > new Date() ? `<a class="bk__act bk__act--notify" href="${esc(notifyUrl(b))}" target="_blank" rel="noopener">${ICONS.wa}Avisar al cliente</a>` : ''}
         ${actionsFor(b).map(([act, label, icon, cls]) => `<button class="bk__act ${cls}" type="button" data-act="${act}">${icon}${label}</button>`).join('')}
         <button class="bk__act bk__act--history" type="button" data-history aria-expanded="${state.open.has(b.id)}">Historial</button>
       </div>
@@ -404,7 +486,10 @@ $('[data-list]').addEventListener('click', async (e) => {
     const res = action === 'delete'
       ? await rpc('admin_delete_booking', { p_booking: id })
       : await rpc('admin_set_status', { p_booking: id, p_action: action, p_note: note });
-    if (res?.ok) { toast(DONE_TEXT[action]); cardEl.classList.add('is-leaving'); }
+    if (res?.ok) {
+      if (action === 'confirm') offerNotify(b); else toast(DONE_TEXT[action]);
+      cardEl.classList.add('is-leaving');
+    }
     else toast(ERR[res?.code] || 'No se pudo cambiar el estado.', 'error');
   } catch (err) {
     if (err instanceof AuthError || err?.status === 401) { show('login'); return; }

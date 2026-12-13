@@ -426,3 +426,12 @@ button.adm-stat:hover { border-color: var(--yellow); }
 .adm-group { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin: 8px 0 0; font-family: var(--font-cond); font-size: 1rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--yellow); }
 .adm-group span { padding: 0 9px; border-radius: 20px; background: rgba(255, 201, 23, 0.16); font-size: 0.82rem; }
 .adm-group::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.adm-sound[aria-pressed="true"] { border-color: var(--yellow); color: var(--yellow); }
+.adm-sound[aria-pressed="true"] .adm-sound__off { display: none; }
+.adm-sound svg { stroke-linejoin: round; }
+a.bk__act { text-decoration: none; }
+.bk__act--notify { color: #25D366; }
+.bk__act--notify svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.adm-notify { display: grid; gap: 8px; pointer-events: auto; }
+.adm-notify a { text-decoration: none; }
+.adm-toast.adm-notify { background: var(--panel-2); color: var(--white); border: 1.5px solid var(--yellow); }

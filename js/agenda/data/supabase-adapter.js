@@ -53,7 +53,8 @@ export async function refreshBlocks() {
   const today = toISO(new Date());
   const rows = await rpc('get_blocks', { p_from: today, p_to: toISO(addMonths(new Date(), 3)) });
   const next = new Map();
-  for (const { date, slot } of rows) {
+  for (const { date, slot, busy } of rows) {
+    if (busy) continue; // sigue en la lista y get_booked_slots la marca como «Ocupado»
     if (!slot) next.set(date, 'all');
     else if (next.get(date) !== 'all') next.set(date, (next.get(date) || new Set()).add(slot));
   }

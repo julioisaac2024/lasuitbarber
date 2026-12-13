@@ -7,7 +7,7 @@ import { todayISO, addDays, fmtTime, fmtDay, esc } from './util.js';
 
 export function createAvailability(el, { toast, onError }) {
   const $ = (s) => el.querySelector(s);
-  const state = { month: todayISO().slice(0, 7), day: todayISO(), blocks: [], bookings: [], hours: null, signature: '', busy: false };
+  const state = { mode: 'busy', month: todayISO().slice(0, 7), day: todayISO(), blocks: [], bookings: [], hours: null, signature: '', busy: false };
   let seq = 0;
 
   const monthStart = () => `${state.month}-01`;
@@ -22,7 +22,7 @@ export function createAvailability(el, { toast, onError }) {
   };
   const dayBlocks = (iso) => {
     const rows = state.blocks.filter((b) => b.date === iso);
-    return { full: rows.some((b) => !b.slot), slots: new Set(rows.filter((b) => b.slot).map((b) => b.slot.slice(0, 5))), reason: rows.find((b) => b.reason)?.reason || '' };
+    return { full: rows.some((b) => !b.slot), slots: new Set(rows.filter((b) => b.slot).map((b) => b.slot.slice(0, 5))), busy: new Set(rows.filter((b) => b.busy).map((b) => b.slot.slice(0, 5))), reason: rows.find((b) => b.reason)?.reason || '' };
   };
   const isPast = (iso, hour) => new Date(`${iso}T${hour}:00-05:00`) <= new Date();
   const activeBookings = (iso) => state.bookings.filter((b) => b.date === iso
@@ -33,7 +33,7 @@ export function createAvailability(el, { toast, onError }) {
     try {
       const [hours, blocks, bookings] = await Promise.all([
         state.hours || select('business_hours?select=weekday,first_slot,last_slot'),
-        select(`blocks?select=date,slot,reason&date=gte.${todayISO()}&order=date.asc,slot.asc&limit=1000`),
+        select(`blocks?select=date,slot,reason,busy&date=gte.${todayISO()}&order=date.asc,slot.asc&limit=1000`),
         select(`bookings?select=date,slot_start,customer_name,status,expires_at&date=gte.${monthStart()}&date=lte.${monthEnd()}&status=in.(pending,confirmed,completed,no_show)&limit=1000`),
       ]);
       if (my !== seq) return;
@@ -71,7 +71,7 @@ export function createAvailability(el, { toast, onError }) {
 
   function paintDay() {
     const iso = state.day;
-    const { full, slots, reason } = dayBlocks(iso);
+    const { full, slots, busy, reason } = dayBlocks(iso);
     const taken = new Map(activeBookings(iso).map((b) => [b.slot_start.slice(0, 5), b]));
     const hours = hoursOf(iso);
     $('[data-av-title]').textContent = fmtDay(iso, { weekday: 'long', day: 'numeric', month: 'long' });
@@ -87,12 +87,13 @@ export function createAvailability(el, { toast, onError }) {
     $('[data-av-hours]').innerHTML = hours.map((h) => {
       const blocked = full || slots.has(h);
       const b = taken.get(h);
-      const cls = blocked ? 'is-blocked' : b ? 'is-booked' : 'is-free';
-      const text = blocked ? (b ? 'Bloqueada · con reserva' : 'Bloqueada') : b ? `${b.status === 'pending' ? 'Pendiente' : 'Reservada'} · ${esc(b.customer_name)}` : 'Libre';
+      const occupied = !full && busy.has(h);
+      const cls = occupied ? 'is-booked' : blocked ? 'is-blocked' : b ? 'is-booked' : 'is-free';
+      const text = occupied ? (b ? 'Ocupado · con reserva' : 'Ocupado') : blocked ? (b ? 'No disponible · con reserva' : 'No disponible') : b ? `${b.status === 'pending' ? 'Pendiente' : 'Reservada'} · ${esc(b.customer_name)}` : 'Libre';
       if (isPast(iso, h)) {
         return `<button type="button" class="av-hour is-past" disabled><span class="av-hour__time">${fmtTime(h)}</span><span class="av-hour__state">${b ? esc(b.customer_name) : 'Ya pasó'}</span></button>`;
       }
-      const hint = blocked ? 'Tocar para habilitar' : 'Tocar para bloquear';
+      const hint = blocked ? 'Tocar para habilitar' : state.mode === 'busy' ? 'Tocar para marcar ocupado' : 'Tocar para desactivar';
       return `<button type="button" class="av-hour ${cls}" data-hour="${h}" data-blocked="${!blocked}" title="${hint}">
         <span class="av-hour__time">${fmtTime(h)}</span><span class="av-hour__state">${text}</span></button>`;
     }).join('') || '<p class="av-empty">Ese día no hay horario de atención.</p>';
@@ -123,17 +124,17 @@ export function createAvailability(el, { toast, onError }) {
 
   function paint() { paintCalendar(); paintDay(); paintList(); }
 
-  async function save(from, to, hours, blocked, reason = null) {
+  async function save(from, to, hours, blocked, reason = null, busy = false) {
     if (state.busy) return false;
     state.busy = true;
     el.classList.add('is-saving');
     let ok = false;
     try {
-      const res = await rpc('admin_set_availability', { p_from: from, p_to: to, p_slots: hours, p_blocked: blocked, p_reason: reason });
+      const res = await rpc('admin_set_availability', { p_from: from, p_to: to, p_slots: hours, p_blocked: blocked, p_reason: reason, p_busy: busy });
       ok = Boolean(res?.ok);
       if (!ok) toast('Revisa las fechas: deben ser de hoy en adelante y máximo un año seguido.', 'error');
       else if (res.conflicts) toast(`Bloqueado. Ojo: hay ${res.conflicts} reserva(s) en ese horario que siguen activas. Cancélalas en «Reservas» si no vas a atender.`, 'error');
-      else toast(blocked ? 'Bloqueado: ya no aparece para los clientes.' : 'Habilitado: los clientes ya pueden reservar.');
+      else toast(blocked ? (busy ? 'Marcado: el cliente lo ve como «Ocupado».' : 'Bloqueado: ya no aparece para los clientes.') : 'Habilitado: los clientes ya pueden reservar.');
     } catch (err) { onError(err, 'No se pudo guardar. Revisa tu conexión.'); }
     state.busy = false;
     el.classList.remove('is-saving');
@@ -154,7 +155,11 @@ export function createAvailability(el, { toast, onError }) {
     const t = e.target.closest('button');
     if (!t) return;
     if (t.dataset.day) { state.day = t.dataset.day; state.signature = ''; paint(); if (innerWidth < 900) $('[data-av-panel]').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
-    else if (t.dataset.hour) save(state.day, state.day, [t.dataset.hour], t.dataset.blocked === 'true', reason());
+    else if (t.dataset.mode) {
+      state.mode = t.dataset.mode;
+      el.querySelectorAll('[data-mode]').forEach((m) => m.setAttribute('aria-pressed', String(m === t)));
+      paintDay();
+    } else if (t.dataset.hour) save(state.day, state.day, [t.dataset.hour], t.dataset.blocked === 'true', reason(), state.mode === 'busy');
     else if (t.matches('[data-av-day-toggle]')) save(state.day, state.day, null, t.dataset.blocked === 'true', reason());
     else if (t.matches('[data-av-enable-all]')) save(state.day, state.day, null, false);
     else if (t.matches('[data-av-prev]')) moveMonth(-1);

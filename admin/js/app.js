@@ -9,6 +9,7 @@
 import { signIn, signOut, currentUser, rpc, select, AuthError, ApiError, LoginError } from './api.js';
 import { TZ, todayISO, addDays, fmtTime, fmtDay, esc } from './util.js';
 import { createAvailability } from './availability.js';
+import { createIncome } from './income.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -227,7 +228,10 @@ function setView(view) {
   $$('[data-view-panel]').forEach((p) => { p.hidden = p.dataset.viewPanel !== view; });
   if (view === 'availability') { availability.reset(); availability.load(); }
 }
-function reload() { return state.view === 'availability' ? availability.load() : refresh(); }
+function reload() {
+  if (state.view === 'availability') return availability.load();
+  return state.view === 'income' ? income.load() : refresh();
+}
 
 function handleError(err, message = 'No pudimos actualizar. Revisa tu conexión.') {
   if (err instanceof AuthError || err?.status === 401) { stopTimers(); show('login'); loginError('Tu sesión terminó. Vuelve a entrar.'); return; }
@@ -527,6 +531,7 @@ $('[data-refresh]').addEventListener('click', () => reload());
 $$('[data-tab]').forEach((t) => t.addEventListener('click', () => { setView(t.dataset.tab); reload(); }));
 document.addEventListener('visibilitychange', () => { if (!document.hidden && root.dataset.view === 'app') reload(); });
 const availability = createAvailability($('[data-view-panel="availability"]'), { toast, onError: handleError });
+const income = createIncome($('[data-view-panel="income"]'), { onError: handleError });
 
 // Volver con «atrás» no debe restaurar el panel abierto
 window.addEventListener('pageshow', (e) => { if (e.persisted) window.location.reload(); });

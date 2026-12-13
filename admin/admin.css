@@ -435,3 +435,19 @@ a.bk__act { text-decoration: none; }
 .adm-notify { display: grid; gap: 8px; pointer-events: auto; }
 .adm-notify a { text-decoration: none; }
 .adm-toast.adm-notify { background: var(--panel-2); color: var(--white); border: 1.5px solid var(--yellow); }
+
+/* ---------- Ocupado / desactivar e ingresos ---------- */
+.adm-tabs { grid-template-columns: repeat(3, 1fr); }
+.adm-tab { padding-inline: 6px; font-size: 0.82rem; letter-spacing: 0.04em; }
+.av-mode { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; color: var(--dim); font-size: 0.86rem; }
+.av-mode .adm-chip[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow); color: var(--black); }
+.in-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.in-box { display: grid; gap: 2px; padding: 14px; background: var(--panel); border: 1px solid var(--line); clip-path: var(--cut); }
+.in-box--main { border-color: var(--yellow); }
+.in-box__label { font-family: var(--font-cond); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--yellow); }
+.in-box__num { font-family: var(--font-display); font-weight: 400; font-size: 2rem; line-height: 1.1; }
+.in-box__count { font-size: 0.82rem; color: var(--dim); }
+.in-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.in-list li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.in-list small { color: var(--dim); }
+.in-note { color: var(--dim); font-size: 0.85rem; }

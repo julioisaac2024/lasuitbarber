@@ -7,7 +7,6 @@
  */
 import { SUPABASE } from '../../js/agenda/config.js';
 
-const STORAGE_KEY = 'la-suite-admin-session';
 const BASE = SUPABASE.URL;
 const KEY = SUPABASE.PUBLISHABLE_KEY;
 
@@ -19,17 +18,12 @@ export class ApiError extends Error {
   constructor(message, status, code) { super(message); this.status = status; this.code = code; }
 }
 
-let session = load();
+// La sesión vive solo en la memoria de la página: al recargar o cerrar se vuelve a pedir la clave.
+let session = null;
 let refreshing = null;
+try { localStorage.removeItem('la-suite-admin-session'); } catch { /* sesiones guardadas por versiones anteriores */ }
 
-function load() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || null; } catch { return null; }
-}
-function save(s) {
-  session = s;
-  if (s) localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
-  else localStorage.removeItem(STORAGE_KEY);
-}
+function save(s) { session = s; }
 function fromTokenResponse(data) {
   return {
     access_token: data.access_token,

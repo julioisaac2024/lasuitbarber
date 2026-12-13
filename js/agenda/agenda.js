@@ -190,7 +190,7 @@ export function initAgenda() {
       const b = res.booking;
       $('[data-bk-success-name]').textContent = (b.customerName || s.name).trim().split(' ')[0];
       $('[data-bk-success-code]').textContent = b.id;
-      if (b.ttlMinutes) $('[data-bk-ttl]').textContent = `${b.ttlMinutes} minutos`;
+      if (b.ttlMinutes) $('[data-bk-ttl]').textContent = b.ttlMinutes === 60 ? '1 hora' : `${b.ttlMinutes} minutos`;
       showStep('done', 1);
       root.classList.add('is-celebrating');
       card.message = bookingMessage(b);

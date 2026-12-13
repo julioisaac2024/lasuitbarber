@@ -228,7 +228,7 @@ async function refresh(first = false) {
 function renderStats(s) {
   const prev = state.stats;
   state.stats = s;
-  for (const key of ['today', 'pending', 'confirmed', 'cancelled', 'freeToday']) {
+  for (const key of ['today', 'pending', 'confirmed', 'freeToday']) {
     const card = $(`[data-stat="${key}"]`);
     const el = $('[data-num]', card);
     const to = Number(s[key] || 0);
@@ -237,7 +237,11 @@ function renderStats(s) {
     countUp(el, from, to);
   }
   const free = $('[data-stat="freeToday"] .adm-stat__label');
-  free.textContent = s.slotsToday ? `Horarios libres hoy (de ${s.slotsToday})` : 'Horarios libres hoy';
+  free.textContent = s.slotsToday ? `Libres hoy (de ${s.slotsToday})` : 'Libres hoy';
+  const n = Number(s.pending || 0);
+  const todo = $('[data-todo]');
+  todo.hidden = !n || state.filter === 'pending';
+  todo.textContent = `Tienes ${n} ${n === 1 ? 'reserva' : 'reservas'} por confirmar — toca para verlas`;
 }
 
 function countUp(el, from, to) {
@@ -315,7 +319,13 @@ function renderList() {
     list.innerHTML = `<div class="adm-empty"><strong>Sin resultados</strong>${state.search ? 'Ninguna reserva coincide con la búsqueda en este filtro.' : FILTER_EMPTY[state.filter]}</div>`;
     return;
   }
-  list.innerHTML = state.bookings.map(card).join('');
+  let day = '';
+  list.innerHTML = state.bookings.map((b, i) => {
+    if (b.date === day) return card(b, i);
+    day = b.date;
+    const total = state.bookings.filter((x) => x.date === day).length;
+    return `<h2 class="adm-group">${esc(fmtDate(day))}<span>${total}</span></h2>${card(b, i)}`;
+  }).join('');
   state.open.forEach((id) => { const el = $(`.bk[data-id="${id}"]`); if (el) loadHistory(el, id); });
 }
 
@@ -326,7 +336,7 @@ function tickCountdowns() {
     if (ms <= 0) { el.textContent = 'Venciendo…'; expired = true; return; }
     const m = Math.floor(ms / 60000);
     el.textContent = `Vence en ${m}:${String(Math.floor((ms % 60000) / 1000)).padStart(2, '0')}`;
-    el.classList.toggle('is-urgent', ms < 120000);
+    el.classList.toggle('is-urgent', ms < 600000);
   });
   if (expired && !state.loading) { state.loading = true; setTimeout(() => { state.loading = false; refresh(); }, 1500); }
 }
@@ -405,14 +415,25 @@ $('[data-list]').addEventListener('click', async (e) => {
 });
 
 /* ---------- Filtros y búsqueda ---------- */
+function setFilter(filter) {
+  if (filter === state.filter) return;
+  state.filter = filter;
+  $$('[data-filter]').forEach((c) => {
+    c.setAttribute('aria-selected', String(c.dataset.filter === filter));
+    if (c.dataset.filter === filter) c.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+  });
+  $('[data-todo]').hidden = true;
+  refresh(true);
+}
 $('[data-filters]').addEventListener('click', (e) => {
   const chip = e.target.closest('[data-filter]');
-  if (!chip || chip.dataset.filter === state.filter) return;
-  state.filter = chip.dataset.filter;
-  $$('[data-filter]').forEach((c) => c.setAttribute('aria-selected', String(c === chip)));
-  chip.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
-  refresh(true);
+  if (chip) setFilter(chip.dataset.filter);
 });
+$('[data-todo]').addEventListener('click', () => setFilter('pending'));
+$$('[data-go]').forEach((t) => t.addEventListener('click', () => {
+  if (t.dataset.go === 'free') { setView('availability'); reload(); return; }
+  setFilter(t.dataset.go);
+}));
 $('[data-search]').addEventListener('input', (e) => {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(() => { state.search = e.target.value.trim().slice(0, 40); refresh(); }, 300);
@@ -421,5 +442,8 @@ $('[data-refresh]').addEventListener('click', () => reload());
 $$('[data-tab]').forEach((t) => t.addEventListener('click', () => { setView(t.dataset.tab); reload(); }));
 document.addEventListener('visibilitychange', () => { if (!document.hidden && root.dataset.view === 'app') reload(); });
 const availability = createAvailability($('[data-view-panel="availability"]'), { toast, onError: handleError });
+
+// Volver con «atrás» no debe restaurar el panel abierto
+window.addEventListener('pageshow', (e) => { if (e.persisted) window.location.reload(); });
 
 boot();

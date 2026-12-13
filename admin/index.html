@@ -123,18 +123,18 @@
 
     <!-- Inicio de sesión -->
     <section class="adm-auth" data-screen="login" hidden>
-      <form class="adm-auth__card" data-login novalidate>
+      <form class="adm-auth__card" data-login novalidate autocomplete="off">
         <div class="adm-auth__logo"><svg class="brand-logo" viewBox="0 0 700 252" role="img" aria-label="La Suite Barber Studio"><use href="#adm-logo"/></svg></div>
         <h1 class="adm-auth__title"><span>Panel privado</span></h1>
         <p class="adm-auth__lead">Acceso solo para administradores autorizados.</p>
         <label class="adm-field">
           <span>Correo</span>
-          <input type="email" name="email" autocomplete="username" required inputmode="email" spellcheck="false">
+          <input type="email" name="email" autocomplete="off" required inputmode="email" spellcheck="false">
         </label>
         <label class="adm-field">
           <span>Contraseña</span>
           <span class="adm-field__pw">
-            <input type="password" name="password" autocomplete="current-password" required minlength="6">
+            <input type="password" name="password" autocomplete="off" required minlength="6">
             <button type="button" class="adm-field__eye" data-toggle-pw aria-label="Mostrar contraseña" aria-pressed="false">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
             </button>
@@ -183,40 +183,33 @@
 
         <div class="adm-view" data-view-panel="bookings">
 
-        <section class="adm-stats" aria-label="Estadísticas">
-          <article class="adm-stat adm-stat--hero" data-stat="today">
-            <span class="adm-stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+        <button class="adm-alert adm-todo" type="button" data-todo hidden></button>
+
+        <section class="adm-stats" aria-label="Resumen (toca para filtrar)">
+          <button class="adm-stat" type="button" data-stat="today" data-go="today">
             <span class="adm-stat__num" data-num>0</span>
-            <span class="adm-stat__label">Citas de hoy</span>
-          </article>
-          <article class="adm-stat" data-stat="pending">
-            <span class="adm-stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+            <span class="adm-stat__label">Citas hoy</span>
+          </button>
+          <button class="adm-stat" type="button" data-stat="pending" data-go="pending">
             <span class="adm-stat__num" data-num>0</span>
-            <span class="adm-stat__label">Pendientes</span>
-          </article>
-          <article class="adm-stat" data-stat="confirmed">
-            <span class="adm-stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span class="adm-stat__label">Por confirmar</span>
+          </button>
+          <button class="adm-stat" type="button" data-stat="confirmed" data-go="confirmed">
             <span class="adm-stat__num" data-num>0</span>
             <span class="adm-stat__label">Confirmadas</span>
-          </article>
-          <article class="adm-stat" data-stat="cancelled">
-            <span class="adm-stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+          </button>
+          <button class="adm-stat" type="button" data-stat="freeToday" data-go="free">
             <span class="adm-stat__num" data-num>0</span>
-            <span class="adm-stat__label">Canceladas</span>
-          </article>
-          <article class="adm-stat" data-stat="freeToday">
-            <span class="adm-stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg></span>
-            <span class="adm-stat__num" data-num>0</span>
-            <span class="adm-stat__label">Horarios libres hoy</span>
-          </article>
+            <span class="adm-stat__label">Libres hoy</span>
+          </button>
         </section>
 
         <section class="adm-tools" aria-label="Filtros">
           <div class="adm-chips" role="tablist" aria-label="Filtrar reservas" data-filters>
             <button class="adm-chip" type="button" role="tab" data-filter="today" aria-selected="true">Hoy</button>
+            <button class="adm-chip" type="button" role="tab" data-filter="pending" aria-selected="false">Por confirmar</button>
             <button class="adm-chip" type="button" role="tab" data-filter="tomorrow" aria-selected="false">Mañana</button>
-            <button class="adm-chip" type="button" role="tab" data-filter="upcoming" aria-selected="false">Próximos días</button>
-            <button class="adm-chip" type="button" role="tab" data-filter="pending" aria-selected="false">Pendientes</button>
+            <button class="adm-chip" type="button" role="tab" data-filter="upcoming" aria-selected="false">Próximos 7 días</button>
             <button class="adm-chip" type="button" role="tab" data-filter="confirmed" aria-selected="false">Confirmadas</button>
             <button class="adm-chip" type="button" role="tab" data-filter="cancelled" aria-selected="false">Canceladas</button>
             <button class="adm-chip" type="button" role="tab" data-filter="all" aria-selected="false">Todas</button>

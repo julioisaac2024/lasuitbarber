@@ -616,7 +616,7 @@ Archivos: `admin/index.html`, `admin/admin.css`, `admin/js/api.js` (auth y REST 
 ### N.6 Estados de reserva
 | Estado | Significado | Ocupa el bloque |
 |---|---|---|
-| `pending` | creada desde la web, **pendiente de confirmación**; vence a los 10 min | sí, hasta vencer |
+| `pending` | creada desde la web, **pendiente de confirmación**; vence a la hora | sí, hasta vencer |
 | `confirmed` | confirmada por el barbero | sí |
 | `completed` | atendida (solo cuando la cita ya empezó) | sí |
 | `no_show` | el cliente no asistió (solo cuando ya empezó) | sí |
@@ -624,7 +624,7 @@ Archivos: `admin/index.html`, `admin/admin.css`, `admin/js/api.js` (auth y REST 
 | `expired` | pendiente que no se confirmó a tiempo | **no** |
 
 Cambiar la caducidad (ejemplo 30 min): `update private.settings set pending_ttl_minutes = 30;` (SQL Editor de Supabase).
-⚠️ Con 10 minutos, el barbero debe **confirmar desde el panel en menos de 10 minutos** o la reserva vence y el horario se libera. Las reservas `LS-ZWCD8` y `LS-J29XQ` (pruebas del cliente, hechas antes de este cambio) no tienen caducidad: cancelarlas desde el panel.
+⚠️ Desde 2026-12-12 el plazo es de **60 minutos**: el barbero debe confirmar dentro de esa hora o la reserva vence y el horario se libera. Las reservas `LS-ZWCD8` y `LS-J29XQ` (pruebas del cliente, hechas antes de este cambio) no tienen caducidad: cancelarlas desde el panel.
 
 ### N.7 Anti-spam
 1. **CAPTCHA (Cloudflare Turnstile)**: token verificado en el servidor (Edge Function → `siteverify`). ⚠️ **Ahora está con las claves OFICIALES DE PRUEBA** (dejan pasar a cualquiera; el widget muestra "Solo para pruebas" y el panel muestra un aviso). Para activarlo de verdad:

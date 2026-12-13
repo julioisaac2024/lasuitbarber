@@ -7,6 +7,24 @@
  * Nunca se da a entender que la imagen se adjuntó sola cuando no es así.
  */
 import { SITE_CONFIG } from '../../config.js';
+import { formatDateLong } from '../calendar.js';
+import { formatTime } from '../slots.js';
+
+/** Mensaje de confirmación (los *asteriscos* salen en negrita en WhatsApp). */
+export const bookingMessage = (b) => [
+  '💈 *LA SUITE BARBER STUDIO* 💈',
+  '━━━━━━━━━━━━━━━━',
+  '👋 Hola, quiero *confirmar mi reserva*:',
+  '',
+  `👤 *Nombre:* ${b.customerName}`,
+  `✂️ *Servicio:* ${b.serviceName}`,
+  ...(b.price ? [`💵 *Valor:* $${Number(b.price).toLocaleString('es-CO')}`] : []),
+  `📅 *Fecha:* ${formatDateLong(b.date)}`,
+  `🕒 *Hora:* ${formatTime(b.time)}`,
+  `🔖 *Código:* ${b.id}`,
+  '━━━━━━━━━━━━━━━━',
+  '🙌 *¡Muchas gracias!*',
+].join('\n');
 
 export function canShareFile(file) {
   try { return Boolean(navigator.canShare && navigator.share && navigator.canShare({ files: [file] })); } catch { return false; }

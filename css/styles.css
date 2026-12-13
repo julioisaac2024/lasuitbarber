@@ -2638,3 +2638,8 @@ em { font-style: normal; }
 .wa-go__hint { margin: 0; font-size: 0.9rem; color: var(--text-dim); }
 .wa-go__btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 62px; padding: 10px 16px; border-radius: 8px; background: #25D366; color: #06210f; font-family: var(--font-cond); font-weight: 700; font-size: 1.25rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
 .wa-go__stay { min-height: 44px; border: 0; background: none; color: var(--text-dim); text-decoration: underline; cursor: pointer; }
+.wa-go__ticket { width: auto; max-width: 62%; max-height: 30vh; border-radius: 8px; }
+.wa-go__ticket[hidden], .wa-go__count[hidden], .wa-go__btn[hidden] { display: none; }
+.wa-go__btn { border: 0; cursor: pointer; }
+.wa-go__btn:disabled { opacity: 0.5; cursor: progress; }
+.wa-go__btn.is-secondary { min-height: 46px; background: transparent; border: 1.5px solid #25D366; color: #25D366; font-size: 0.9rem; }

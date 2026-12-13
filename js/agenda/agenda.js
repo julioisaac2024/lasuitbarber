@@ -17,7 +17,7 @@ import { renderPicked, renderTicket } from './ui/summary.js';
 import { ICON } from './ui/icons.js';
 import { reducedMotion, revealIfNeeded, pulse } from './ui/dom.js';
 import { renderBookingCard, cardFileName } from './ui/booking-card.js';
-import { shareBooking, downloadBlob, whatsappUrl } from './ui/share.js';
+import { shareBooking, downloadBlob, whatsappUrl, bookingMessage } from './ui/share.js';
 import { SHARE_MESSAGE } from './config.js';
 import { createCaptcha } from './ui/captcha.js';
 import { createWaRedirect } from './ui/wa-redirect.js';
@@ -193,8 +193,10 @@ export function initAgenda() {
       if (b.ttlMinutes) $('[data-bk-ttl]').textContent = `${b.ttlMinutes} minutos`;
       showStep('done', 1);
       root.classList.add('is-celebrating');
+      card.message = bookingMessage(b);
+      waLink.href = whatsappUrl(card.message);
+      if (!IS_DEMO) waRedirect.open(card.message);
       prepareCard(b);
-      if (!IS_DEMO) waRedirect.open(b);
       return;
     }
     store.set({ phase: 'editing' });
@@ -229,7 +231,7 @@ export function initAgenda() {
   }
 
   /* ---------- Imagen de la reserva + WhatsApp ---------- */
-  const card = { blob: null, fileName: '', token: 0 };
+  const card = { blob: null, fileName: '', token: 0, message: SHARE_MESSAGE };
   const cardImg = $('[data-bk-card-img]');
   const cardFrame = $('[data-bk-card-frame]');
   const cardLoading = $('[data-bk-card-loading]');
@@ -257,15 +259,17 @@ export function initAgenda() {
       cardImg.alt = 'Imagen de la reserva de ' + b.customerName + ': ' + b.serviceName;
       cardImg.hidden = false; cardLoading.hidden = true;
       shareBtn.disabled = downloadBtn.disabled = false;
+      waRedirect.setTicket({ blob, fileName: card.fileName });
     } catch (err) {
       console.error('[Agenda] imagen', err);
       cardLoading.textContent = 'No pudimos crear la imagen. Puedes confirmar igualmente por WhatsApp.';
+      waRedirect.setTicket(null);
     } finally { cardFrame.setAttribute('aria-busy', 'false'); }
   }
 
   shareBtn.addEventListener('click', async () => {
     if (!card.blob) return;
-    const how = await shareBooking({ blob: card.blob, fileName: card.fileName, message: SHARE_MESSAGE });
+    const how = await shareBooking({ blob: card.blob, fileName: card.fileName, message: card.message });
     if (how === 'downloaded') hint('Descargamos la imagen de tu reserva y abrimos WhatsApp con el mensaje listo. Adjunta la imagen descargada antes de enviarlo.');
     else if (how === 'shared') hint('¡Listo! Elegiste dónde compartir tu reserva.');
     else hint('');

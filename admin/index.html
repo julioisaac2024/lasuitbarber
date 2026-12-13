@@ -148,6 +148,26 @@
       </form>
     </section>
 
+    <!-- Segundo paso -->
+    <section class="adm-auth" data-screen="mfa" hidden>
+      <form class="adm-auth__card" data-mfa novalidate>
+        <h1 class="adm-auth__title"><span>Segundo paso</span></h1>
+        <div class="adm-mfa" data-mfa-setup hidden>
+          <p class="adm-auth__lead">Solo esta vez: instala <strong>Google Authenticator</strong> en tu celular y escanea este código.</p>
+          <img class="adm-mfa__qr" data-mfa-qr alt="Código QR para la app autenticadora">
+          <p class="adm-auth__lead">¿Estás en el mismo celular? <a data-mfa-open href="#">Abrir en la app</a> o copia esta clave:</p>
+          <code class="adm-mfa__secret" data-mfa-secret></code>
+        </div>
+        <label class="adm-field">
+          <span>Código de 6 números</span>
+          <input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+        </label>
+        <p class="adm-error" data-mfa-error role="alert" hidden></p>
+        <button class="adm-btn adm-btn--primary adm-btn--block" type="submit" data-mfa-btn><span>Verificar</span></button>
+        <button class="adm-btn adm-btn--ghost adm-btn--block" type="button" data-logout>Cancelar</button>
+      </form>
+    </section>
+
     <!-- Sesión sin permisos -->
     <section class="adm-auth" data-screen="denied" hidden>
       <div class="adm-auth__card adm-auth__card--denied">

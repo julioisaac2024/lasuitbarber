@@ -12,6 +12,9 @@ const BASE = SUPABASE.URL;
 const KEY = SUPABASE.PUBLISHABLE_KEY;
 
 export class AuthError extends Error {}
+export class LoginError extends Error {
+  constructor(code, info) { super(code); this.code = code; this.info = info || {}; }
+}
 export class ApiError extends Error {
   constructor(message, status, code) { super(message); this.status = status; this.code = code; }
 }
@@ -65,10 +68,22 @@ async function http(path, { method = 'GET', body, token, headers = {} } = {}) {
 
 export const currentUser = () => session?.user || null;
 
+/** La contraseña pasa por la función admin-login, que limita los intentos. */
 export async function signIn(email, password) {
-  const data = await http('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password } });
-  save(fromTokenResponse(data));
+  const res = await http('/functions/v1/admin-login', { method: 'POST', body: { email, password } });
+  if (!res?.ok) throw new LoginError(res?.code, res);
+  save(fromTokenResponse(res.session));
   return session.user;
+}
+
+/* ---------- Verificación en dos pasos (app autenticadora) ---------- */
+export const listFactors = async () => (await authed('/auth/v1/user'))?.factors || [];
+export const enrollTotp = () => authed('/auth/v1/factors', { method: 'POST', body: { factor_type: 'totp', friendly_name: 'Panel' } });
+export const removeFactor = (id) => authed(`/auth/v1/factors/${id}`, { method: 'DELETE' });
+export async function verifyTotp(factorId, code) {
+  const challenge = await authed(`/auth/v1/factors/${factorId}/challenge`, { method: 'POST', body: {} });
+  const data = await authed(`/auth/v1/factors/${factorId}/verify`, { method: 'POST', body: { challenge_id: challenge.id, code } });
+  save(fromTokenResponse(data));
 }
 
 export async function signOut() {

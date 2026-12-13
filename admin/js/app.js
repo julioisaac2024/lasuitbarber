@@ -6,7 +6,7 @@
  *   · admin_set_status()  → comprueba admin + transición válida + guarda historial
  *   · admin_stats()       → comprueba admin
  */
-import { signIn, signOut, currentUser, rpc, select, AuthError, ApiError } from './api.js';
+import { signIn, signOut, currentUser, rpc, select, listFactors, enrollTotp, removeFactor, verifyTotp, AuthError, ApiError, LoginError } from './api.js';
 import { TZ, todayISO, addDays, fmtTime, fmtDay, esc } from './util.js';
 import { createAvailability } from './availability.js';
 
@@ -71,6 +71,7 @@ async function boot() {
   try {
     const ok = await rpc('is_admin');
     if (ok === true) { openApp(); return; }
+    if (await rpc('is_admin_account') === true) { await openSecondStep(); return; }
     $('[data-denied-email]').textContent = currentUser()?.email || '';
     show('denied');
   } catch (err) {
@@ -88,6 +89,68 @@ function loginError(text) {
   el.textContent = text;
   el.hidden = !text;
 }
+let lockTimer = 0;
+function lockLogin(seconds) {
+  let left = Math.max(1, Number(seconds) || 300);
+  clearInterval(lockTimer);
+  loginBtn.disabled = true;
+  const paint = () => loginError(`Demasiados intentos. Vuelve a probar en ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}.`);
+  paint();
+  lockTimer = setInterval(() => {
+    left -= 1;
+    if (left > 0) { paint(); return; }
+    clearInterval(lockTimer);
+    lockTimer = 0;
+    loginBtn.disabled = false;
+    loginError('');
+  }, 1000);
+}
+
+/* ---------- Segundo paso: código de la app autenticadora ---------- */
+const mfaForm = $('[data-mfa]');
+let factorId = '';
+function mfaError(text) {
+  const el = $('[data-mfa-error]');
+  el.textContent = text;
+  el.hidden = !text;
+}
+async function openSecondStep() {
+  const factors = await listFactors();
+  const ready = factors.find((f) => f.factor_type === 'totp' && f.status === 'verified');
+  const setup = $('[data-mfa-setup]');
+  setup.hidden = Boolean(ready);
+  mfaError('');
+  mfaForm.code.value = '';
+  if (ready) factorId = ready.id;
+  else {
+    for (const f of factors) await removeFactor(f.id); // configuraciones a medias
+    const f = await enrollTotp();
+    factorId = f.id;
+    const svg = f.totp.qr_code;
+    $('[data-mfa-qr]').src = svg.startsWith('data:') ? svg : `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    $('[data-mfa-secret]').textContent = f.totp.secret;
+    $('[data-mfa-open]').href = f.totp.uri;
+  }
+  show('mfa');
+  mfaForm.code.focus();
+}
+mfaForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const code = mfaForm.code.value.replace(/\D/g, '');
+  if (code.length !== 6) { mfaError('Escribe los 6 números de tu app.'); return; }
+  const btn = $('[data-mfa-btn]');
+  btn.disabled = true;
+  try {
+    await verifyTotp(factorId, code);
+    $('[data-mfa-secret]').textContent = '';
+    $('[data-mfa-qr]').removeAttribute('src');
+    await boot();
+  } catch (err) {
+    mfaForm.code.value = '';
+    mfaError(err instanceof ApiError && err.status === 429 ? 'Demasiados intentos. Espera unos minutos.' : 'Código incorrecto. Escribe el que aparece ahora en tu app.');
+  } finally { btn.disabled = false; }
+});
+
 loginForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const email = loginForm.email.value.trim();
@@ -100,10 +163,14 @@ loginForm.addEventListener('submit', async (e) => {
     loginForm.password.value = '';
     await boot();
   } catch (err) {
-    const tooMany = err instanceof ApiError && err.status === 429;
-    loginError(tooMany ? 'Demasiados intentos. Espera unos minutos.' : 'Correo o contraseña incorrectos.');
+    loginForm.password.value = '';
+    if (err instanceof LoginError && err.code === 'LOCKED') { lockLogin(err.info.retryAfter); return; }
+    if (err instanceof LoginError && err.code === 'BAD') {
+      const { left } = err.info;
+      loginError(left > 0 ? `Correo o contraseña incorrectos. Te ${left === 1 ? 'queda 1 intento' : `quedan ${left} intentos`}.` : 'Correo o contraseña incorrectos. Sin más intentos por 5 minutos.');
+    } else loginError('No pudimos comprobar tus datos. Revisa tu conexión.');
   } finally {
-    loginBtn.disabled = false;
+    if (!lockTimer) loginBtn.disabled = false;
   }
 });
 $('[data-toggle-pw]').addEventListener('click', (e) => {

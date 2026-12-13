@@ -20,6 +20,7 @@ import { renderBookingCard, cardFileName } from './ui/booking-card.js';
 import { shareBooking, downloadBlob, whatsappUrl } from './ui/share.js';
 import { SHARE_MESSAGE } from './config.js';
 import { createCaptcha } from './ui/captcha.js';
+import { createWaRedirect } from './ui/wa-redirect.js';
 
 const NEXT_LABEL = { 1: 'Elegir fecha', 2: 'Elegir hora', 3: 'Tus datos', 4: 'Revisar', 5: IS_DEMO ? 'Confirmar (demo)' : 'Confirmar' };
 const CATALOG_KEY = 'la-suite:servicio'; // selección hecha en el catálogo (#servicios)
@@ -82,6 +83,7 @@ export function initAgenda() {
   const captcha = createCaptcha(captchaBox, { onChange: (t) => { if (t && /anti-spam/.test($('[data-bk-msg]')?.textContent || '')) say(''); } });
   const form = mountClientForm($('[data-bk-form]'), { onChange: (data) => store.set(data) });
   syncBlocks();
+  const waRedirect = createWaRedirect({ signal });
 
   // mientras el cliente elige, se vuelve a leer la disponibilidad (bloqueos y reservas nuevas)
   const live = () => {
@@ -192,6 +194,7 @@ export function initAgenda() {
       showStep('done', 1);
       root.classList.add('is-celebrating');
       prepareCard(b);
+      if (!IS_DEMO) waRedirect.open(b);
       return;
     }
     store.set({ phase: 'editing' });

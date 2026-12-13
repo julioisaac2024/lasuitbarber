@@ -4,7 +4,8 @@
   "description": "",
   "scripts": {
     "dev": "node tools/serve.mjs .",
-    "images": "node tools/process-barber.mjs && node tools/extract-services.mjs && node tools/generate-textures.mjs && node tools/make-seamless.mjs"
+    "images": "node tools/process-barber.mjs && node tools/extract-services.mjs && node tools/generate-textures.mjs && node tools/make-seamless.mjs",
+    "build": "node tools/build-dist.mjs"
   },
   "keywords": [],
   "author": "",

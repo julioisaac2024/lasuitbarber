@@ -20,3 +20,6 @@ tools/capturas/
 .DS_Store
 Thumbs.db
 *.log
+
+# Salida de compilación (Cloudflare Pages la genera)
+dist/

@@ -34,12 +34,11 @@ export const SUPABASE = Object.freeze({
 
 /**
  * CAPTCHA: Cloudflare Turnstile (gratuito). El token se verifica EN EL SERVIDOR (Edge Function).
- * ⚠️ SITE_KEY actual = clave OFICIAL DE PRUEBA de Cloudflare (siempre pasa). Para proteger de verdad:
- * crear un widget en dash.cloudflare.com → Turnstile, poner aquí su site key y guardar la secret key
- * en private.settings.captcha_secret (ver LA_SUITE_ESTADO_PROYECTO.md, sección N).
+ * SITE_KEY es pública (widget «La Suite reservas» en Cloudflare Turnstile, hostname de la web).
+ * La secret key NO va en el código: está en private.settings.captcha_secret.
  */
 export const CAPTCHA = Object.freeze({
-  SITE_KEY: '1x00000000000000000000AA',
+  SITE_KEY: '0x4AAAAAAGtHwziPYhz2m5Se',
   SCRIPT: 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit',
 });
 

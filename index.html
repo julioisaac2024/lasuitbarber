@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>La Suite Barber Studio · Cortes profesionales para tu estilo</title>
+  <meta name="description" content="La Suite Barber Studio: solo corte $17.000, corte y cejas $19.000, corte + mascarilla $20.000 y corte y barba $22.000. Reserva tu cita por WhatsApp.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="La Suite Barber Studio">
+  <meta property="og:description" content="Cortes profesionales para tu estilo. Servicios desde $17.000.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Recursos críticos -->
+  <link rel="preload" href="assets/fonts/bangers.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/oswald-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/paper.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+        imagesrcset="assets/img/barbero-360.avif 360w, assets/img/barbero-540.avif 540w, assets/img/barbero-724.avif 724w"
+        imagesizes="(min-width: 1024px) 40vw, 56vw">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="nav" data-nav>
+    <div class="nav__inner">
+      <button class="nav__toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú" data-nav-toggle>
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+      </button>
+
+      <!-- ============ BRAND LOGO ============ -->
+      <a class="brand" href="#inicio">
+        <svg class="brand-logo" viewBox="0 0 700 252" role="img" aria-labelledby="logo-title" focusable="false">
+          <title id="logo-title">La Suite Barber Studio</title>
+          <defs>
+            <!-- Plateado metálico de las letras -->
+            <linearGradient id="lg-silver" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset=".22" stop-color="#ececec"/>
+              <stop offset=".46" stop-color="#a7a7a7"/>
+              <stop offset=".5" stop-color="#6a6a6a"/>
+              <stop offset=".58" stop-color="#c9c9c9"/>
+              <stop offset=".82" stop-color="#f4f4f4"/>
+              <stop offset="1" stop-color="#9c9c9c"/>
+            </linearGradient>
+            <linearGradient id="lg-chrome" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#5e5e5e"/>
+              <stop offset=".3" stop-color="#ffffff"/>
+              <stop offset=".55" stop-color="#bdbdbd"/>
+              <stop offset="1" stop-color="#4a4a4a"/>
+            </linearGradient>
+            <linearGradient id="lg-pole-shade" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#000" stop-opacity=".55"/>
+              <stop offset=".28" stop-color="#fff" stop-opacity=".38"/>
+              <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+              <stop offset="1" stop-color="#000" stop-opacity=".6"/>
+            </linearGradient>
+            <linearGradient id="lg-gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFC917" stop-opacity="0"/><stop offset=".06" stop-color="#FFC917"/><stop offset=".94" stop-color="#FFC917"/><stop offset="1" stop-color="#FFC917" stop-opacity="0"/></linearGradient>
+            <radialGradient id="lg-star" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#FFF0A6"/><stop offset=".45" stop-color="#FFC917"/><stop offset="1" stop-color="#E09E00"/></radialGradient>
+            <linearGradient id="lg-shine" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+              <stop offset=".5" stop-color="#fff" stop-opacity=".85"/>
+              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <pattern id="lg-stripes" width="30" height="36" patternUnits="userSpaceOnUse">
+              <path fill="#1f3fa8" d="M0 -6L30 -18v9L0 3z"/>
+              <path fill="#f6f6f6" d="M0 3L30 -9v9L0 12z"/>
+              <path fill="#cc1f2e" d="M0 12L30 0v9L0 21z"/>
+              <path fill="#f6f6f6" d="M0 21L30 9v9L0 30z"/>
+              <path fill="#1f3fa8" d="M0 30L30 18v9L0 39z"/>
+              <path fill="#f6f6f6" d="M0 39L30 27v9L0 48z"/>
+            </pattern>
+
+            <!-- Letras (cap height 100) -->
+            <path id="lt-l" d="M0 0H26V76H74V100H0Z"/>
+            <path id="lt-a" transform="translate(86 0)" fill-rule="evenodd" d="M0 100L30 0H86V100H60V76H33.2L26 100ZM48.8 24H60V52H40.4Z"/>
+            <path id="lt-s" transform="translate(206 0)" d="M10 0H84V24H24V38H74L84 48V90L74 100H0V76H60V62H10L0 52V10Z"/>
+            <path id="lt-u" transform="translate(302 0)" d="M0 0H24V76H60V0H84V90L74 100H10L0 90Z"/>
+            <path id="lt-t" transform="translate(440 0)" d="M0 0H84V24H54V100H30V24H0Z"/>
+            <path id="lt-e" transform="translate(534 0)" d="M0 0H80V24H24V38H70V62H24V76H80V100H0Z"/>
+
+            <clipPath id="lg-word-clip">
+              <use href="#lt-l"/><use href="#lt-a"/><use href="#lt-s"/>
+              <use href="#lt-u"/><use href="#lt-t"/><use href="#lt-e"/>
+            </clipPath>
+            <clipPath id="lg-pole-clip">
+              <rect x="0" y="-2" width="30" height="93" rx="3"/>
+            </clipPath>
+          </defs>
+
+          <!-- Cinco estrellas -->
+          <g class="logo-stars" fill="url(#lg-star)">
+            <g transform="translate(238 36)"><path class="logo-star" d="M0 -17L4.23 -5.82L16.17 -5.25L6.85 2.22L9.99 13.75L0 7.2L-9.99 13.75L-6.85 2.22L-16.17 -5.25L-4.23 -5.82Z"/></g>
+            <g transform="translate(294 36)"><path class="logo-star" d="M0 -17L4.23 -5.82L16.17 -5.25L6.85 2.22L9.99 13.75L0 7.2L-9.99 13.75L-6.85 2.22L-16.17 -5.25L-4.23 -5.82Z"/></g>
+            <g transform="translate(350 36)"><path class="logo-star" d="M0 -17L4.23 -5.82L16.17 -5.25L6.85 2.22L9.99 13.75L0 7.2L-9.99 13.75L-6.85 2.22L-16.17 -5.25L-4.23 -5.82Z"/></g>
+            <g transform="translate(406 36)"><path class="logo-star" d="M0 -17L4.23 -5.82L16.17 -5.25L6.85 2.22L9.99 13.75L0 7.2L-9.99 13.75L-6.85 2.22L-16.17 -5.25L-4.23 -5.82Z"/></g>
+            <g transform="translate(462 36)"><path class="logo-star" d="M0 -17L4.23 -5.82L16.17 -5.25L6.85 2.22L9.99 13.75L0 7.2L-9.99 13.75L-6.85 2.22L-16.17 -5.25L-4.23 -5.82Z"/></g>
+          </g>
+
+          <!-- LA SU[poste]TE -->
+          <g class="logo-word"><g transform="translate(43 88)">
+            <g fill="url(#lg-silver)" stroke="#1b1b1b" stroke-width="1.4" stroke-linejoin="round">
+              <use href="#lt-l"/><use href="#lt-a"/><use href="#lt-s"/>
+              <use href="#lt-u"/><use href="#lt-t"/><use href="#lt-e"/>
+            </g>
+            <g clip-path="url(#lg-word-clip)">
+              <g class="logo-shine"><rect x="-160" y="-10" width="90" height="120" fill="url(#lg-shine)" transform="skewX(-20)"/></g>
+            </g>
+
+            <!-- Poste de barbería: forma parte de la identidad (sustituye la "I") -->
+            <g class="logo-pole" transform="translate(398 0)">
+              <circle cx="15" cy="-24" r="5" fill="url(#lg-chrome)"/>
+              <path d="M-1 -6Q-1 -19 15 -19Q31 -19 31 -6Z" fill="url(#lg-chrome)"/>
+              <rect x="-3" y="-7" width="36" height="6" rx="2" fill="url(#lg-chrome)"/>
+              <g clip-path="url(#lg-pole-clip)">
+                <rect class="logo-pole__stripes" x="0" y="-38" width="30" height="132" fill="url(#lg-stripes)"/>
+                <rect x="0" y="-2" width="30" height="93" fill="url(#lg-pole-shade)"/>
+              </g>
+              <rect x="-3" y="90" width="36" height="10" rx="2.5" fill="url(#lg-chrome)"/>
+            </g>
+          </g>
+          </g>
+
+          <!-- Línea dorada + BARBER STUDIO -->
+          <rect class="logo-rule" x="14" y="203" width="672" height="3" fill="url(#lg-gold)"/>
+          <text class="logo-sub" aria-hidden="true" x="350" y="244" text-anchor="middle" textLength="380" lengthAdjust="spacing"
+                fill="#E6E6E6" font-size="30" font-weight="600">BARBER STUDIO</text>
+        </svg>
+      </a>
+      <p class="brand-slogan">Estilo <i>·</i> Cuidado <i>·</i> Confianza</p>
+
+      <nav class="nav__menu" id="menu" aria-label="Principal" data-nav-menu>
+        <ul class="nav__links">
+          <li><a class="nav__link" href="#inicio" aria-current="true">Inicio</a></li>
+          <li><a class="nav__link" href="#servicios">Servicios</a></li>
+          <li><a class="nav__link" href="#novedades">Novedades</a></li>
+          <li><a class="nav__link" href="#agenda">Reservas</a></li>
+          <li><a class="nav__link" href="#ubicacion">Ubicación</a></li>
+        </ul>
+        <a class="btn-cta btn-cta--sm nav__menu-cta" href="#servicios" data-book><span>Reservar cita</span></a>
+        <p class="nav__menu-slogan">Estilo · Cuidado · Confianza</p>
+      </nav>
+
+      <a class="btn-cta btn-cta--sm nav__cta" href="#servicios" data-book><span>Reservar cita</span></a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <span class="hero__sentinel" data-hero-sentinel aria-hidden="true"></span>
+
+      <!-- Capas de fondo: base, texturas, iluminación, partículas -->
+      <div class="hero__bg" aria-hidden="true">
+        <div class="bg-base"></div>
+        <div class="bg-glow"></div>
+        <span class="deco deco--hazard-top"></span>
+        <span class="deco deco--hazard-bottom"></span>
+        <span class="deco deco--scratch deco--scratch-tl"></span>
+        <span class="deco deco--scratch deco--scratch-br"></span>
+        <span class="deco deco--scratch deco--scratch-r"></span>
+        <span class="deco deco--shard deco--shard-a"></span>
+        <span class="deco deco--shard deco--shard-b"></span>
+        <div class="particles" data-particles></div>
+      </div>
+
+      <div class="hero__inner">
+        <div class="hero__stage">
+          <!-- HeroVisual: barbero + poste -->
+          <div class="hero__figure" data-figure>
+            <!-- BarberPole: cilindro fijo, franjas helicoidales animadas -->
+            <div class="pole" aria-hidden="true">
+              <span class="pole__ball"></span>
+              <span class="pole__cap pole__cap--top"><span class="pole__glint"></span></span>
+              <span class="pole__glass">
+                <span class="pole__stripes"></span>
+                <span class="pole__shade"></span>
+              </span>
+              <span class="pole__cap pole__cap--bottom"><span class="pole__glint pole__glint--late"></span></span>
+            </div>
+
+            <div class="barber" data-parallax>
+              <div class="barber__drift" data-drift>
+                <span class="barber__glow" aria-hidden="true"></span>
+                <picture>
+                  <source type="image/avif" srcset="assets/img/barbero-360.avif 360w, assets/img/barbero-540.avif 540w, assets/img/barbero-724.avif 724w" sizes="(min-width: 1024px) 40vw, 56vw">
+                  <img class="barber__img" src="assets/img/barbero-540.webp"
+                       srcset="assets/img/barbero-360.webp 360w, assets/img/barbero-540.webp 540w, assets/img/barbero-724.webp 724w"
+                       sizes="(min-width: 1024px) 40vw, 56vw"
+                       width="724" height="768" fetchpriority="high" decoding="async"
+                       alt="Barbero de La Suite Barber Studio con camisa negra">
+                </picture>
+              </div>
+            </div>
+          </div>
+
+          <!-- HeroContent: titular -->
+          <h1 class="headline" id="hero-title">
+            <span class="headline__sparks" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="headline__row headline__row--cortes"><span class="headline__paper" aria-hidden="true"></span><span class="headline__word">Cortes</span></span>
+            <span class="headline__row headline__row--pro"><span class="headline__word">Profesionales</span></span>
+            <span class="headline__row headline__row--para"><span class="headline__brush" aria-hidden="true"></span><span class="headline__word">Para tu</span></span>
+            <span class="headline__row headline__row--estilo"><span class="headline__brush" aria-hidden="true"></span><span class="headline__word">Estilo</span></span>
+            <span class="headline__swoosh" aria-hidden="true"></span>
+          </h1>
+        </div>
+
+        <!-- ServiceCards -->
+        <ul class="cards" aria-label="Servicios y precios">
+          <li class="cards__item">
+            <a class="card" href="#servicios" data-book data-service="Solo corte" data-price="$17.000" data-duration="30 minutos">
+              <svg class="card__icon icon-scissors" viewBox="0 0 32 32" aria-hidden="true">
+                <g class="blade blade--a"><circle cx="9" cy="24" r="3.6"/><path d="M11.6 21.4L26 5.5"/></g>
+                <g class="blade blade--b"><circle cx="23" cy="24" r="3.6"/><path d="M20.4 21.4L6 5.5"/></g>
+              </svg>
+              <span class="card__name">Solo corte</span>
+              <span class="card__price"><span>$17.000</span></span>
+              <span class="card__time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>30 min</span>
+            </a>
+          </li>
+          <li class="cards__item">
+            <a class="card" href="#servicios" data-book data-service="Corte y cejas" data-price="$19.000" data-duration="40 minutos">
+              <svg class="card__icon icon-brow" viewBox="0 0 32 32" aria-hidden="true">
+                <path class="brow" d="M3.5 17.5C9 9.5 20 8 29 12.5" stroke-width="3.2"/>
+                <path class="brow-under" d="M6.5 21C12 15.5 20 15 26.5 17" stroke-width="2"/>
+              </svg>
+              <span class="card__name">Corte y cejas</span>
+              <span class="card__price"><span>$19.000</span></span>
+              <span class="card__time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>40 min</span>
+            </a>
+          </li>
+          <li class="cards__item">
+            <a class="card" href="#servicios" data-book data-service="Corte + mascarilla" data-price="$20.000" data-duration="45 minutos">
+              <svg class="card__icon icon-mask" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M7 14.5c0-6.5 4-10.5 9-10.5s9 4 9 10.5c0 7.5-4 13.5-9 13.5S7 22 7 14.5z"/>
+                <path d="M7.4 11c2.5-3.5 5.5-4.6 8.6-4.6s6.1 1.1 8.6 4.6"/>
+                <g class="glasses"><rect x="8.6" y="12.6" width="6" height="4.2" rx="1.6"/><rect x="17.4" y="12.6" width="6" height="4.2" rx="1.6"/><path d="M14.6 14.4h2.8"/></g>
+                <path class="mustache" d="M11.5 21.6c1.5-1.4 3-1.4 4.5-.4 1.5-1 3-1 4.5.4"/>
+              </svg>
+              <span class="card__name">Corte + mascarilla</span>
+              <span class="card__price"><span>$20.000</span></span>
+              <span class="card__time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>45 min</span>
+            </a>
+          </li>
+          <li class="cards__item">
+            <a class="card" href="#servicios" data-book data-service="Corte y barba" data-price="$22.000" data-duration="1 hora">
+              <svg class="card__icon icon-beard" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M8 14c0-6.5 3.6-10 8-10s8 3.5 8 10"/>
+                <path d="M8.6 9.5c2.4-2.2 4.8-3 7.4-3s5 .8 7.4 3"/>
+                <path class="beard" d="M8 14.5c0 8 3.5 14 8 14s8-6 8-14c-1.2 2.4-2.6 3.8-4 4.2-1.3-1.1-2.6-1.5-4-1.5s-2.7.4-4 1.5c-1.4-.4-2.8-1.8-4-4.2z"/>
+                <path d="M11.8 13h2.4M17.8 13h2.4"/>
+              </svg>
+              <span class="card__name">Corte y barba</span>
+              <span class="card__price"><span>$22.000</span></span>
+              <span class="card__time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>1 hora</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Anuncio de servicios especiales -->
+        <aside class="promo" aria-label="Novedades">
+          <svg class="promo__icon" viewBox="0 0 64 56" aria-hidden="true">
+            <path d="M8 22h8l28-14v40L16 34H8a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4z"/>
+            <path d="M16 34l4 14h7l-3-12"/>
+            <path class="promo__wave" d="M51 20c3 2.5 3 13.5 0 16"/>
+            <path class="promo__wave promo__wave--2" d="M56 15c5 4.5 5 21.5 0 26"/>
+          </svg>
+          <p class="promo__text">
+            <span class="promo__top"><span class="promo__brush" aria-hidden="true"></span><span>A partir de enero</span></span>
+            <span class="promo__bottom">Vuelven <em>Corte Relax</em> y Corte <em>Premium</em></span>
+          </p>
+          <span class="promo__sparks" aria-hidden="true"><i></i><i></i><i></i></span>
+        </aside>
+
+        <!-- BookingCTA -->
+        <a class="btn-cta btn-cta--hero" href="#servicios" data-book>
+          <svg class="btn-cta__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3.2" y="5" width="17.6" height="15.5" rx="2.6"/>
+            <path d="M3.2 10h17.6M8 2.8v4.4M16 2.8v4.4"/>
+            <path class="btn-cta__dots" d="M8 13.6h.01M12 13.6h.01M16 13.6h.01M8 17h.01M12 17h.01M16 17h.01"/>
+          </svg>
+          <span class="btn-cta__label">Reservar cita</span>
+          <svg class="btn-cta__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </a>
+
+        <!-- Contacto -->
+        <ul class="contact" aria-label="Contacto y pagos">
+          <li>
+            <a class="contact__link" href="#servicios" data-contact="whatsapp">
+              <svg class="contact__icon" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 3.5C9.1 3.5 3.5 9 3.5 15.8c0 2.4.7 4.6 1.9 6.5L3.6 28.5l6.4-1.7c1.8 1 3.8 1.5 6 1.5 6.9 0 12.5-5.5 12.5-12.3S22.9 3.5 16 3.5z"/>
+                <path class="contact__icon-fill" d="M11.6 9.6c.3-.1.7-.1.9 0l1.4 3.1c.1.3 0 .6-.1.8l-1 1.2c.9 1.9 2.4 3.4 4.3 4.3l1.2-1c.2-.2.5-.2.8-.1l3.1 1.4c.2.1.3.5.2.9-.3 1.6-1.6 2.5-3.1 2.4-5.1-.5-9.1-4.5-9.6-9.6-.1-1.5.8-2.8 2.4-3.1z"/>
+              </svg>
+              <span>WhatsApp</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact__link" href="#servicios" data-contact="nequi">
+              <!-- Espacio reservado para el logo oficial de Nequi: configura NEQUI_LOGO en js/config.js -->
+              <span class="contact__brand-slot" data-brand-slot="nequi" hidden></span>
+              <span>Nequi</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact__link" href="#servicios" data-contact="maps">
+              <svg class="contact__icon" viewBox="0 0 32 32" aria-hidden="true">
+                <path class="contact__icon-fill" d="M16 3c-5.2 0-9.4 4.1-9.4 9.2 0 6.9 9.4 16.8 9.4 16.8s9.4-9.9 9.4-16.8C25.4 7.1 21.2 3 16 3zm0 13a3.8 3.8 0 1 1 0-7.6 3.8 3.8 0 0 1 0 7.6z"/>
+              </svg>
+              <span>Ubicación</span>
+            </a>
+          </li>
+        </ul>
+
+        <a class="scroll-cue" href="#servicios" aria-label="Ver servicios">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7l6 6 6-6M6 13l6 6 6-6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ SERVICIOS ============ -->
+    <section class="services" id="servicios" aria-labelledby="services-title" data-services>
+      <span class="services__brush services__brush--tr" aria-hidden="true"></span>
+      <span class="services__brush services__brush--bl" aria-hidden="true"></span>
+      <div class="container">
+        <header class="svc-head" data-inview>
+          <p class="svc-head__tag"><span>Servicios</span> <span class="svc-head__num">/ 01</span></p>
+          <h2 class="svc-head__title" id="services-title">
+            <span class="svc-head__l1">Nuestros</span>
+            <span class="svc-head__l2"><span class="svc-head__word">Servicios</span><svg class="svc-head__crown" viewBox="0 0 48 36" aria-hidden="true"><path d="M5 30 3 9l12 9L24 3l9 15 12-9-2 21z"/><path d="M6 33h36"/></svg></span>
+            <span class="svc-head__swoosh" aria-hidden="true"></span>
+          </h2>
+          <p class="svc-head__lead">Elige tu próximo estilo. Nosotros nos encargamos del resto.</p>
+        </header>
+
+        <ul class="svc-grid" aria-label="Elige un servicio" data-inview>
+          <li class="svc svc--1" style="--i:0" data-svc>
+            <article class="svc__card" aria-labelledby="svc-corte-name">
+              <div class="svc__inner">
+                <span class="svc__slash" aria-hidden="true"></span>
+                <span class="svc__icon-wrap" aria-hidden="true"><svg class="svc__icon icon-scissors" viewBox="0 0 32 32" aria-hidden="true"><g class="blade blade--a"><circle cx="9" cy="24" r="3.6"/><path d="M11.6 21.4L26 5.5"/></g><g class="blade blade--b"><circle cx="23" cy="24" r="3.6"/><path d="M20.4 21.4L6 5.5"/></g></svg></span>
+                <picture class="svc__photo">
+                  <source type="image/avif" srcset="assets/img/svc-corte-321.avif 321w, assets/img/svc-corte-428.avif 428w" sizes="(min-width: 1024px) 300px, (min-width: 600px) 22vw, 46vw">
+                  <img src="assets/img/svc-corte-321.webp" srcset="assets/img/svc-corte-321.webp 321w, assets/img/svc-corte-428.webp 428w" sizes="(min-width: 1024px) 300px, (min-width: 600px) 22vw, 46vw" width="321" height="402" loading="lazy" decoding="async" alt="Corte degradado con textura, vista de perfil">
+                </picture>
+                <div class="svc__info">
+                  <h3 class="svc__name" id="svc-corte-name"><span>Solo</span> <span>corte</span></h3>
+                  <p class="svc__desc">Adultos y niños.</p>
+                  <p class="svc__price"><span class="svc__price-brush" aria-hidden="true"></span><span class="svc__price-value">$17.000</span></p>
+                  <p class="svc__time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>30 minutos</p>
+                </div>
+                <span class="svc__badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Elegido</span>
+                <button class="svc__select" type="button" aria-pressed="false" data-select-service data-service="Solo corte" data-price="$17.000" data-duration="30 minutos">
+                  <span class="sr-only">Elegir Solo corte, $17.000, 30 minutos</span>
+                  <span class="svc__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></span>
+                </button>
+              </div>
+            </article>
+          </li>
+          <li class="svc svc--2" style="--i:1" data-svc>
+            <article class="svc__card" aria-labelledby="svc-cejas-name">
+              <div class="svc__inner">
+                <span class="svc__slash" aria-hidden="true"></span>
+                <span class="svc__icon-wrap" aria-hidden="true"><svg class="svc__icon icon-brow" viewBox="0 0 32 32" aria-hidden="true"><path class="brow" d="M3.5 17.5C9 9.5 20 8 29 12.5" stroke-width="3.2"/><path d="M6.5 21C12 15.5 20 15 26.5 17" stroke-width="2"/></svg></span>
+                <picture class="svc__photo">
+                  <source type="image/avif" srcset="assets/img/svc-cejas-321.avif 321w, assets/img/svc-cejas-428.avif 428w" sizes="(min-width: 1024px) 300px, (min-width: 600px) 22vw, 46vw">
+                  <img src="assets/img/svc-cejas-321.webp" srcset="assets/img/svc-cejas-321.webp 321w, assets/img/svc-cejas-428.webp 428w" sizes="(min-width: 1024px) 300px, (min-width: 600px) 22vw, 46vw" width="321" height="402" loading="lazy" decoding="async" alt="Corte degradado con cejas perfiladas, vista de perfil">
+                </picture>
+                <div class="svc__info">
+                  <h3 class="svc__name" id="svc-cejas-name"><span>Corte</span> <span>y cejas</span></h3>
+                  
+                  <p class="svc__price"><span class="svc__price-brush" aria-hidden="true"></span><span class="svc__price-value">$19.000</span></p>
+                  <p class="svc__time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>40 minutos</p>
+                </div>
+                <span class="svc__badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Elegido</span>
+                <button class="svc__select" type="button" aria-pressed="false" data-select-service data-service="Corte y cejas" data-price="$19.000" data-duration="40 minutos">
+                  <span class="sr-only">Elegir Corte y cejas, $19.000, 40 minutos</span>
+                  <span class="svc__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></span>
+                </button>
+              </div>
+            </article>
+          </li>
+          <li class="svc svc--3" style="--i:2" data-svc>
+            <article class="svc__card" aria-labelledby="svc-mascarilla-name">
+              <div class="svc__inner">
+                <span class="svc__slash" aria-hidden="true"></span>
+                <span class="svc__icon-wrap" aria-hidden="true"><svg class="svc__icon icon-mask" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 14.5c0-6.5 4-10.5 9-10.5s9 4 9 10.5c0 7.5-4 13.5-9 13.5S7 22 7 14.5z"/><path d="M7.4 11c2.5-3.5 5.5-4.6 8.6-4.6s6.1 1.1 8.6 4.6"/><g class="glasses"><rect x="8.6" y="12.6" width="6" height="4.2" rx="1.6"/><rect x="17.4" y="12.6" width="6" height="4.2" rx="1.6"/><path d="M14.6 14.4h2.8"/></g><path d="M11.5 21.6c1.5-1.4 3-1.4 4.5-.4 1.5-1 3-1 4.5.4"/></svg></span>
+                <picture class="svc__photo">
+                  <source type="image/avif" srcset="assets/img/svc-mascarilla-321.avif 321w, assets/img/svc-mascarilla-428.avif 428w" sizes="(min-width: 1024px) 300px, (min-width: 600px) 22vw, 46vw">
+                  <img src="assets/img/svc-mascarilla-321.webp" srcset="assets/img/svc-mascarilla-321.webp 321w, assets/img/svc-mascarilla-428.webp 428w" sizes="(min-width: 1024px) 300px, (min-width: 600px) 22vw, 46vw" width="321" height="402" loading="lazy" decoding="async" alt="Cliente con corte degradado y mascarilla negra de carbón aplicada">
+                </picture>
+                <div class="svc__info">
+                  <h3 class="svc__name" id="svc-mascarilla-name"><span>Corte +</span> <span>mascarilla</span></h3>
+                  <p class="svc__desc">Incluye mascarilla de carbón activo o mascarilla Golden.</p>
+                  <p class="svc__price"><span class="svc__price-brush" aria-hidden="true"></span><span class="svc__price-value">$20.000</span></p>
+                  <p class="svc__time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>45 minutos</p>
+                </div>
+                <span class="svc__badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Elegido</span>
+                <button class="svc__select" type="button" aria-pressed="false" data-select-service data-service="Corte + mascarilla" data-price="$20.000" data-duration="45 minutos">
+                  <span class="sr-only">Elegir Corte + mascarilla, $20.000, 45 minutos</span>
+                  <span class="svc__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></span>
+                </button>
+              </div>
+            </article>
+          </li>
+          <li class="svc svc--4" style="--i:3" data-svc>
+            <article class="svc__card" aria-labelledby="svc-barba-name">
+              <div class="svc__inner">
+                <span class="svc__slash" aria-hidden="true"></span>
+                <span class="svc__icon-wrap" aria-hidden="true"><svg class="svc__icon icon-beard" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 14c0-6.5 3.6-10 8-10s8 3.5 8 10"/><path d="M8.6 9.5c2.4-2.2 4.8-3 7.4-3s5 .8 7.4 3"/><path class="beard" d="M8 14.5c0 8 3.5 14 8 14s8-6 8-14c-1.2 2.4-2.6 3.8-4 4.2-1.3-1.1-2.6-1.5-4-1.5s-2.7.4-4 1.5c-1.4-.4-2.8-1.8-4-4.2z"/><path d="M11.8 13h2.4M17.8 13h2.4"/></svg></span>
+                <picture class="svc__photo">
+                  <source type="image/avif" srcset="assets/img/svc-barba-321.avif 321w, assets/img/svc-barba-428.avif 428w" sizes="(min-width: 1024px) 300px, (min-width: 600px) 22vw, 46vw">
+                  <img src="assets/img/svc-barba-321.webp" srcset="assets/img/svc-barba-321.webp 321w, assets/img/svc-barba-428.webp 428w" sizes="(min-width: 1024px) 300px, (min-width: 600px) 22vw, 46vw" width="321" height="402" loading="lazy" decoding="async" alt="Corte degradado con barba perfilada, vista de perfil">
+                </picture>
+                <div class="svc__info">
+                  <h3 class="svc__name" id="svc-barba-name"><span>Corte</span> <span>y barba</span></h3>
+                  
+                  <p class="svc__price"><span class="svc__price-brush" aria-hidden="true"></span><span class="svc__price-value">$22.000</span></p>
+                  <p class="svc__time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>1 hora</p>
+                </div>
+                <span class="svc__badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Elegido</span>
+                <button class="svc__select" type="button" aria-pressed="false" data-select-service data-service="Corte y barba" data-price="$22.000" data-duration="1 hora">
+                  <span class="sr-only">Elegir Corte y barba, $22.000, 1 hora</span>
+                  <span class="svc__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></span>
+                </button>
+              </div>
+            </article>
+          </li>
+        </ul>
+
+        <p class="svc-status" data-svc-status aria-live="polite"><span class="svc-status__hint">Elige un servicio para preparar tu cita.</span></p>
+
+        <aside class="specials" id="novedades" aria-labelledby="specials-title" data-inview>
+          <p class="specials__tag"><span class="specials__tag-brush" aria-hidden="true"></span><span class="specials__tag-text">Próximamente</span></p>
+          <h2 class="specials__title" id="specials-title">Vuelven los servicios especiales</h2>
+          <ul class="specials__list">
+            <li class="specials__item">Corte <em>Relax</em></li>
+            <li class="specials__item">Corte <em>Premium</em></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         AGENDA — sistema de reservas (FASE 1: interfaz con datos de demostración)
+         Lógica en js/agenda/ · estilos en el bloque "AGENDA" de css/styles.css
+         ===================================================================== -->
+    <section class="agenda" id="agenda" aria-labelledby="agenda-title" data-agenda>
+      <span class="agenda__brush agenda__brush--tl" aria-hidden="true"></span>
+      <span class="agenda__brush agenda__brush--br" aria-hidden="true"></span>
+      <div class="container agenda__layout">
+        <header class="svc-head agenda__head" data-agenda-head>
+          <p class="svc-head__tag"><span>Reservas</span> <span class="svc-head__num">/ 02</span></p>
+          <h2 class="svc-head__title" id="agenda-title">
+            <span class="svc-head__l1">Reserva</span>
+            <span class="svc-head__l2"><span class="svc-head__word">tu cita</span><svg class="svc-head__crown agenda__head-icon" viewBox="0 0 48 44" aria-hidden="true"><rect x="5" y="8" width="38" height="32" rx="4"/><path d="M5 18h38M15 3v9M33 3v9"/><path d="M17 29l5 5 10-10"/></svg></span>
+            <span class="svc-head__swoosh" aria-hidden="true"></span>
+          </h2>
+          <p class="svc-head__lead">Tu próximo corte comienza aquí.</p>
+        </header>
+
+        <aside class="bk-side" aria-label="Resumen de tu reserva">
+          <div class="bk-side__card" data-bk-picked="side"></div>
+          <p class="bk-side__rule"><svg class="bk-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Cada cita ocupa un bloque de <strong>1 hora</strong>, sea cual sea el servicio.</span></p>
+        </aside>
+
+        <div class="bk" data-bk>
+          <p class="bk-demo" role="note" data-when="demo">
+            <span class="bk-demo__tag">Demo</span>
+            <span class="bk-demo__text"><strong>Modo demostración.</strong> Horarios y disponibilidad de prueba: no son el horario real de La Suite y no se guarda ninguna reserva.</span>
+          </p>
+
+          <ol class="bk-progress" aria-label="Pasos de la reserva" data-bk-progress></ol>
+
+          <div class="bk-panel" data-bk-panel>
+            <div class="bk-panel__inner">
+              <div class="bk-picked" data-bk-picked="inline"></div>
+
+              <div class="bk-steps">
+                <section class="bk-step" data-step="1" aria-labelledby="bk-s1">
+                  <header class="bk-step__head">
+                    <p class="bk-step__num">Paso 1 de 5</p>
+                    <h3 class="bk-step__title" id="bk-s1" tabindex="-1" data-step-title>Elige tu servicio</h3>
+                    <p class="bk-step__sub">Precios y duraciones del catálogo.</p>
+                  </header>
+                  <div class="bk-services" role="radiogroup" aria-labelledby="bk-s1" data-bk-services></div>
+                </section>
+
+                <section class="bk-step" data-step="2" aria-labelledby="bk-s2" hidden>
+                  <header class="bk-step__head">
+                    <p class="bk-step__num">Paso 2 de 5</p>
+                    <h3 class="bk-step__title" id="bk-s2" tabindex="-1" data-step-title>Elige la fecha</h3>
+                    <p class="bk-step__sub">Toca un día disponible.</p>
+                  </header>
+                  <div class="bk-cal" data-bk-calendar></div>
+                  <ul class="bk-legend" aria-label="Leyenda del calendario">
+                    <li><span class="bk-legend__sw is-available" aria-hidden="true"></span>Disponible</li>
+                    <li><span class="bk-legend__sw is-selected" aria-hidden="true"></span>Elegido</li>
+                    <li><span class="bk-legend__sw is-today" aria-hidden="true"></span>Hoy</li>
+                    <li><span class="bk-legend__sw is-closed" aria-hidden="true"></span>No disponible</li>
+                    <li><span class="bk-legend__sw is-past" aria-hidden="true"></span>Pasado</li>
+                  </ul>
+                </section>
+
+                <section class="bk-step" data-step="3" aria-labelledby="bk-s3" hidden>
+                  <header class="bk-step__head">
+                    <p class="bk-step__num">Paso 3 de 5</p>
+                    <h3 class="bk-step__title" id="bk-s3" tabindex="-1" data-step-title>Elige la hora</h3>
+                    <p class="bk-step__sub">Reservas en bloques de 1 hora.</p>
+                  </header>
+                  <div class="bk-slots" data-bk-slots></div>
+                  <ul class="bk-legend" aria-label="Leyenda de horarios">
+                    <li><span class="bk-legend__sw is-available" aria-hidden="true"></span>Disponible</li>
+                    <li><span class="bk-legend__sw is-selected" aria-hidden="true"></span>Elegida</li>
+                    <li><span class="bk-legend__sw is-booked" aria-hidden="true"></span>Ocupada</li>
+                    <li><span class="bk-legend__sw is-past" aria-hidden="true"></span>No disponible</li>
+                  </ul>
+                  <p class="bk-note">Horario de reservas: 9:00 a. m. – 8:00 p. m. El último turno empieza a las 7:00 p. m.</p>
+                </section>
+
+                <section class="bk-step" data-step="4" aria-labelledby="bk-s4" hidden>
+                  <header class="bk-step__head">
+                    <p class="bk-step__num">Paso 4 de 5</p>
+                    <h3 class="bk-step__title" id="bk-s4" tabindex="-1" data-step-title>Tus datos</h3>
+                    <p class="bk-step__sub">Para identificar tu cita.</p>
+                  </header>
+                  <form class="bk-form" novalidate data-bk-form>
+                    <div class="bk-field">
+                      <label class="bk-field__label" for="bk-name">Nombre completo</label>
+                      <div class="bk-field__box">
+                        <svg class="bk-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></svg>
+                        <input class="bk-field__input" id="bk-name" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="60" placeholder="Nombre y apellido" required aria-describedby="bk-name-err">
+                        <svg class="bk-i bk-field__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                      </div>
+                      <p class="bk-field__error" id="bk-name-err" hidden></p>
+                    </div>
+                    <div class="bk-field">
+                      <label class="bk-field__label" for="bk-phone">Número de WhatsApp</label>
+                      <div class="bk-field__box">
+                        <span class="bk-field__prefix" aria-hidden="true">+57</span>
+                        <input class="bk-field__input" id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="3XX XXX XXXX" required aria-describedby="bk-phone-hint bk-phone-err">
+                        <svg class="bk-i bk-field__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                      </div>
+                      <p class="bk-field__hint" id="bk-phone-hint">Celular de 10 dígitos.</p>
+                      <p class="bk-field__error" id="bk-phone-err" hidden></p>
+                    </div>
+                  </form>
+                </section>
+
+                <section class="bk-step" data-step="5" aria-labelledby="bk-s5" hidden>
+                  <header class="bk-step__head">
+                    <p class="bk-step__num">Paso 5 de 5</p>
+                    <h3 class="bk-step__title" id="bk-s5" tabindex="-1" data-step-title>Revisa y confirma</h3>
+                    <p class="bk-step__sub">Comprueba que todo esté bien.</p>
+                  </header>
+                  <div class="bk-ticket" data-bk-review></div>
+                  <p class="bk-edit-row">
+                    <button type="button" class="bk-link" data-bk-edit="1">Cambiar servicio</button>
+                    <button type="button" class="bk-link" data-bk-edit="2">Cambiar fecha</button>
+                    <button type="button" class="bk-link" data-bk-edit="3">Cambiar hora</button>
+                    <button type="button" class="bk-link" data-bk-edit="4">Editar datos</button>
+                  </p>
+                  <div class="bk-captcha" data-when="real">
+                    <p class="bk-captcha__label">Verificación anti-spam</p>
+                    <div class="bk-captcha__widget" data-bk-captcha></div>
+                  </div>
+                </section>
+
+                <section class="bk-step bk-success" data-step="done" aria-labelledby="bk-ok" hidden>
+                  <div class="bk-success__burst" aria-hidden="true">
+                    <span class="bk-success__rays"></span>
+                    <svg class="bk-success__check" viewBox="0 0 80 80"><circle class="bk-success__ring" cx="40" cy="40" r="34"/><path class="bk-success__tick" d="M24 41l11 11 22-24"/></svg>
+                  </div>
+                  <p class="bk-success__kicker"><span data-when="demo">Simulación completada</span><span data-when="real">Reserva registrada · <span data-bk-success-code></span></span></p>
+                  <h3 class="bk-success__title" id="bk-ok" tabindex="-1" data-step-title>¡Todo listo, <span data-bk-success-name></span>!</h3>
+                  <p class="bk-success__demo" data-when="demo"><strong>Esto es una demostración:</strong> no se ha reservado ninguna cita real ni se ha avisado a la barbería.</p>
+                  <p class="bk-success__demo bk-success__real" data-when="real">Tu turno quedó apartado por <strong data-bk-ttl>10 minutos</strong>. <strong>Compártelo por WhatsApp</strong> para que la barbería confirme tu cita; si no se confirma a tiempo, el horario se libera.</p>
+
+                  <figure class="bk-card" data-bk-card>
+                    <div class="bk-card__frame" data-bk-card-frame aria-busy="true">
+                      <img class="bk-card__img" data-bk-card-img alt="" width="1080" height="1350" hidden>
+                      <span class="bk-card__loading" data-bk-card-loading>Creando tu imagen…</span>
+                    </div>
+                    <figcaption class="bk-card__caption">Imagen de tu reserva</figcaption>
+                  </figure>
+
+                  <div class="bk-share">
+                    <button type="button" class="bk-share__wa" data-bk-share disabled>
+                      <svg class="bk-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-4.9 0-8.8 3.9-8.8 8.7 0 1.7.5 3.3 1.4 4.6L3.4 21l4.6-1.2c1.2.7 2.6 1 4 1 4.9 0 8.8-3.9 8.8-8.7S16.9 3.2 12 3.2z"/><path d="M8.8 8.6c.3-.6.6-.6.9-.6h.6c.2 0 .4.1.5.4l.8 1.8c.1.2 0 .5-.1.7l-.6.7c-.1.1-.2.3 0 .5.4.7 1 1.4 1.7 1.9.6.4 1 .6 1.3.7.2.1.4 0 .5-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.4 0 .6-.2 1.3-.8 1.7-.6.4-1.5.6-2.6.2-1.3-.4-2.6-1.2-3.7-2.3-1.1-1.1-1.9-2.4-2.3-3.6-.3-.9-.2-1.7.3-2.2z"/></svg>
+                      <span>Compartir reserva por WhatsApp</span>
+                    </button>
+                    <p class="bk-share__hint" data-bk-share-hint hidden></p>
+                    <div class="bk-share__alt">
+                      <button type="button" class="bk-link" data-bk-download disabled>Descargar imagen</button>
+                      <a class="bk-link" data-bk-wa-link href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
+                    </div>
+                  </div>
+
+                  <button type="button" class="bk-link bk-restart" data-bk-restart><span data-when="demo">Hacer otra reserva de prueba</span><span data-when="real">Hacer otra reserva</span></button>
+                </section>
+              </div>
+
+              <p class="bk-msg" aria-live="polite" data-bk-msg hidden></p>
+
+              <div class="bk-actions" data-bk-actions>
+                <button type="button" class="bk-back" data-bk-back aria-label="Atrás" hidden><svg class="bk-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6.5L5.5 12l5.5 5.5"/></svg><span>Atrás</span></button>
+                <button type="button" class="bk-next" data-bk-next><span data-bk-next-label>Elegir fecha</span><svg class="bk-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <noscript><p class="bk-noscript">Activa JavaScript para usar el sistema de reservas.</p></noscript>
+        </div>
+      </div>
+    </section>
+    <!-- =====================================================================
+         UBICACIÓN — ilustración de llegada (SVG por capas, animación CSS)
+         Lógica: js/location.js · estilos: bloque "UBICACIÓN" de css/styles.css
+         ===================================================================== -->
+    <section class="loc" id="ubicacion" aria-labelledby="loc-title" data-loc>
+      <div class="loc__stage">
+        <svg class="loc__art" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMax slice" role="img" aria-labelledby="loc-art-title" focusable="false">
+          <title id="loc-art-title">Ilustración: fachada de La Suite Barber Studio de noche, con el poste de barbería encendido</title>
+          <defs>
+            <linearGradient id="loc-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#040404"/><stop offset=".62" stop-color="#110f0a"/><stop offset="1" stop-color="#1d1709"/>
+            </linearGradient>
+            <radialGradient id="loc-moon" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#FFE27A" stop-opacity=".45"/><stop offset=".35" stop-color="#FFC917" stop-opacity=".12"/><stop offset="1" stop-color="#FFC917" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="loc-interior" cx="0.5" cy="0.35" r="0.85">
+              <stop offset="0" stop-color="#FFE48A"/><stop offset=".35" stop-color="#FFC917"/><stop offset=".75" stop-color="#B57800"/><stop offset="1" stop-color="#3A2600"/>
+            </radialGradient>
+            <radialGradient id="loc-spill" cx="0.5" cy="0" r="1">
+              <stop offset="0" stop-color="#FFC917" stop-opacity=".55"/><stop offset=".5" stop-color="#FFC917" stop-opacity=".12"/><stop offset="1" stop-color="#FFC917" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="loc-halo" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#FFC917" stop-opacity=".5"/><stop offset="1" stop-color="#FFC917" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="loc-cone" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFE27A" stop-opacity=".5"/><stop offset="1" stop-color="#FFC917" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="loc-silver" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#fff"/><stop offset=".46" stop-color="#a7a7a7"/><stop offset=".5" stop-color="#6a6a6a"/><stop offset=".6" stop-color="#d2d2d2"/><stop offset="1" stop-color="#9c9c9c"/>
+            </linearGradient>
+            <linearGradient id="loc-chrome" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#4a4a4a"/><stop offset=".3" stop-color="#fff"/><stop offset=".55" stop-color="#bdbdbd"/><stop offset="1" stop-color="#3a3a3a"/>
+            </linearGradient>
+            <linearGradient id="loc-glass-shade" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".3" stop-color="#fff" stop-opacity=".4"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/>
+            </linearGradient>
+            <linearGradient id="loc-chair" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#2a2a2a"/><stop offset=".45" stop-color="#0c0c0c"/><stop offset="1" stop-color="#1a1a1a"/>
+            </linearGradient>
+            <pattern id="loc-brick" width="44" height="22" patternUnits="userSpaceOnUse">
+              <rect width="44" height="22" fill="#1a1714"/>
+              <path d="M0 0.5H44M0 11.5H44M0.5 0V11M22.5 11V22" stroke="#100e0c" stroke-width="1.6"/>
+              <rect x="3" y="3" width="16" height="6" fill="#211d19" opacity=".7"/>
+              <rect x="26" y="14" width="14" height="5" fill="#1f1b17" opacity=".7"/>
+            </pattern>
+            <pattern id="loc-awning" width="56" height="10" patternUnits="userSpaceOnUse">
+              <rect width="28" height="10" fill="#FFC917"/><rect x="28" width="28" height="10" fill="#111"/>
+            </pattern>
+            <pattern id="loc-stripes" width="36" height="44" patternUnits="userSpaceOnUse">
+              <rect width="36" height="44" fill="#f4f4f4"/>
+              <path fill="#cc1f2e" d="M0 4L36 -10V1L0 15z"/><path fill="#1f3fa8" d="M0 26L36 12V23L0 37z"/><path fill="#cc1f2e" d="M0 48L36 34V45L0 59z"/>
+            </pattern>
+            <clipPath id="loc-pole-clip"><rect x="0" y="0" width="34" height="150" rx="3"/></clipPath>
+            <clipPath id="loc-window-clip"><rect x="362" y="452" width="326" height="186"/></clipPath>
+            <symbol id="loc-spark" viewBox="-10 -10 20 20"><path d="M0 -10L2 -2L10 0L2 2L0 10L-2 2L-10 0L-2 -2Z" fill="#FFE27A"/></symbol>
+          </defs>
+
+          <!-- 1. Cielo -->
+          <g class="loc-l loc-l--sky">
+            <rect width="1200" height="760" fill="url(#loc-sky)"/>
+            <circle cx="960" cy="120" r="150" fill="url(#loc-moon)"/>
+            <circle cx="960" cy="120" r="26" fill="#F3E6B8" opacity=".85"/>
+            <g fill="#fff" class="loc-stars"><circle cx="120" cy="70" r="1.4"/><circle cx="300" cy="40" r="1"/><circle cx="520" cy="90" r="1.2"/><circle cx="700" cy="50" r="1"/><circle cx="1110" cy="210" r="1.2"/><circle cx="830" cy="30" r="1.3"/><circle cx="420" cy="150" r=".9"/></g>
+          </g>
+
+          <!-- 2. Ciudad lejana -->
+          <g class="loc-l loc-l--far">
+            <path fill="#0d0d0d" d="M0 430V250h60v-30h50v60h40V200h70v90h30V230h60v60h50V180h40v-40h20v40h40v110h40V240h70v50h40V210h60v80h50V170h30v-30h40v30h30v110h60V230h60v60h50V200h80v60h40V260h60v170z"/>
+            <g fill="#FFC917" opacity=".38">
+              <rect x="78" y="270" width="6" height="8"/><rect x="180" y="230" width="6" height="8"/><rect x="196" y="262" width="6" height="8"/><rect x="368" y="200" width="6" height="8"/><rect x="384" y="236" width="6" height="8"/><rect x="470" y="262" width="6" height="8"/><rect x="606" y="232" width="6" height="8"/><rect x="722" y="190" width="6" height="8"/><rect x="738" y="226" width="6" height="8"/><rect x="890" y="256" width="6" height="8"/><rect x="1030" y="226" width="6" height="8"/><rect x="1046" y="262" width="6" height="8"/>
+            </g>
+          </g>
+
+          <!-- 3. Edificios laterales -->
+          <g class="loc-l loc-l--left">
+            <rect x="-10" y="150" width="300" height="510" fill="#121212"/>
+            <rect x="-10" y="150" width="300" height="14" fill="#1c1c1c"/>
+            <g fill="#1b1b1b">
+              <rect x="20" y="200" width="44" height="60"/><rect x="96" y="200" width="44" height="60"/><rect x="172" y="200" width="44" height="60"/>
+              <rect x="20" y="300" width="44" height="60"/><rect x="96" y="300" width="44" height="60"/><rect x="172" y="300" width="44" height="60"/>
+              <rect x="20" y="400" width="44" height="60"/><rect x="172" y="400" width="44" height="60"/>
+            </g>
+            <g class="loc-lit" fill="#FFC917" opacity=".75"><rect x="96" y="300" width="44" height="60"/><rect x="20" y="400" width="44" height="60" opacity=".45"/></g>
+            <g stroke="#2b2b2b" stroke-width="3" fill="none"><path d="M236 190V500M282 190V500M236 270H282M236 370H282M236 470H282M240 270L278 370M240 370L278 470"/></g>
+            <rect x="0" y="520" width="290" height="140" fill="#0f0f0f"/>
+            <path d="M24 560h120v100H24z" fill="#161616"/>
+            <path class="loc-tag" d="M150 560c30-12 70-14 110-6l-6 14c-34-6-70-4-98 8z" fill="#FFC917" opacity=".8"/>
+          </g>
+          <g class="loc-l loc-l--right">
+            <rect x="900" y="240" width="310" height="420" fill="#131313"/>
+            <path d="M900 240h310v12H900z" fill="#1e1e1e"/>
+            <g fill="#1c1c1c"><rect x="930" y="280" width="50" height="70"/><rect x="1010" y="280" width="50" height="70"/><rect x="1090" y="280" width="50" height="70"/><rect x="930" y="390" width="50" height="70"/><rect x="1090" y="390" width="50" height="70"/></g>
+            <g class="loc-lit" fill="#FFC917" opacity=".6"><rect x="1010" y="390" width="50" height="70"/></g>
+            <rect x="930" y="500" width="240" height="150" fill="#0e0e0e"/>
+            <path d="M930 500h240v150H930z" fill="none" stroke="#1f1f1f" stroke-width="4"/>
+            <g stroke="#1c1c1c" stroke-width="3"><path d="M930 520h240M930 540h240M930 560h240M930 580h240M930 600h240M930 620h240"/></g>
+          </g>
+
+          <!-- 4. Farola y luz -->
+          <g class="loc-l loc-l--lamp">
+            <path class="loc-cone" d="M224 318L150 660H330Z" fill="url(#loc-cone)"/>
+            <ellipse class="loc-cone" cx="240" cy="664" rx="110" ry="14" fill="url(#loc-halo)"/>
+            <path d="M232 660V300q0-24 26-24h20" stroke="#2a2a2a" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <path d="M270 268h36l-8 20h-20z" fill="#2f2f2f"/>
+            <ellipse class="loc-bulb" cx="288" cy="290" rx="12" ry="4" fill="#FFE27A"/>
+          </g>
+
+          <!-- 5. Fachada de La Suite -->
+          <g class="loc-l loc-l--facade">
+            <rect x="320" y="150" width="580" height="510" fill="url(#loc-brick)"/>
+            <rect x="310" y="138" width="600" height="18" fill="#222"/>
+            <rect x="316" y="156" width="588" height="6" fill="#0c0c0c"/>
+            <!-- ventanas del piso de arriba -->
+            <g>
+              <rect x="380" y="186" width="110" height="80" fill="#0e0d0b"/><rect x="730" y="186" width="110" height="80" fill="#0e0d0b"/>
+              <g class="loc-upper" fill="url(#loc-interior)" opacity=".85"><rect x="386" y="192" width="98" height="68"/><rect x="736" y="192" width="98" height="68" opacity=".55"/></g>
+              <path d="M435 186v80M380 226h110M785 186v80M730 226h110" stroke="#0e0d0b" stroke-width="6"/>
+              <rect x="374" y="266" width="122" height="8" fill="#252220"/><rect x="724" y="266" width="122" height="8" fill="#252220"/>
+            </g>
+            <!-- letrero con el logo original (letras del logotipo) -->
+            <g class="loc-sign">
+              <rect class="loc-sign__glow" x="380" y="280" width="460" height="124" rx="10" fill="url(#loc-halo)"/>
+              <rect x="406" y="292" width="408" height="98" fill="#090909" stroke="#FFC917" stroke-width="4"/>
+              <g transform="translate(600 300)" fill="#FFC917" class="loc-sign__stars">
+                <path transform="translate(-36 0) scale(.42)" d="M0 -17L4.23 -5.82L16.17 -5.25L6.85 2.22L9.99 13.75L0 7.2L-9.99 13.75L-6.85 2.22L-16.17 -5.25L-4.23 -5.82Z"/>
+                <path transform="translate(-18 0) scale(.42)" d="M0 -17L4.23 -5.82L16.17 -5.25L6.85 2.22L9.99 13.75L0 7.2L-9.99 13.75L-6.85 2.22L-16.17 -5.25L-4.23 -5.82Z"/>
+                <path transform="scale(.42)" d="M0 -17L4.23 -5.82L16.17 -5.25L6.85 2.22L9.99 13.75L0 7.2L-9.99 13.75L-6.85 2.22L-16.17 -5.25L-4.23 -5.82Z"/>
+                <path transform="translate(18 0) scale(.42)" d="M0 -17L4.23 -5.82L16.17 -5.25L6.85 2.22L9.99 13.75L0 7.2L-9.99 13.75L-6.85 2.22L-16.17 -5.25L-4.23 -5.82Z"/>
+                <path transform="translate(36 0) scale(.42)" d="M0 -17L4.23 -5.82L16.17 -5.25L6.85 2.22L9.99 13.75L0 7.2L-9.99 13.75L-6.85 2.22L-16.17 -5.25L-4.23 -5.82Z"/>
+              </g>
+              <g class="loc-sign__word" transform="translate(468 312) scale(.46)">
+                <g fill="url(#loc-silver)" stroke="#000" stroke-width="2">
+                  <use href="#lt-l"/><use href="#lt-a"/><use href="#lt-s"/><use href="#lt-u"/><use href="#lt-t"/><use href="#lt-e"/>
+                </g>
+                <g transform="translate(398 0)">
+                  <rect x="-3" y="-6" width="36" height="6" rx="2" fill="url(#loc-chrome)"/>
+                  <rect x="0" y="0" width="30" height="90" fill="#f4f4f4"/>
+                  <path fill="#cc1f2e" d="M0 10L30 -2v12L0 22zM0 46L30 34v12L0 58zM0 82L30 70v12L0 94z"/>
+                  <path fill="#1f3fa8" d="M0 28L30 16v12L0 40zM0 64L30 52v12L0 76z"/>
+                  <rect x="0" y="0" width="30" height="90" fill="url(#loc-glass-shade)"/>
+                  <rect x="-3" y="90" width="36" height="10" rx="2" fill="url(#loc-chrome)"/>
+                </g>
+              </g>
+              <rect x="470" y="364" width="280" height="2" fill="#FFC917"/>
+              <text x="610" y="383" text-anchor="middle" fill="#E6E6E6" font-family="Oswald, 'Oswald Fallback', sans-serif" font-weight="600" font-size="13" letter-spacing="6">BARBER STUDIO</text>
+            </g>
+            <!-- toldo -->
+            <g class="loc-awning">
+              <path d="M340 410H880L896 446H324Z" fill="url(#loc-awning)"/>
+              <path d="M324 446H896L892 452H328Z" fill="#000" opacity=".4"/>
+              <path d="M324 446 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 L896 446Z" fill="#FFC917"/>
+              <path d="M340 410H880" stroke="#000" stroke-width="3"/>
+            </g>
+            <!-- escaparate -->
+            <rect x="352" y="452" width="346" height="196" fill="#0b0b0b"/>
+            <g clip-path="url(#loc-window-clip)">
+              <rect class="loc-interior" x="362" y="452" width="326" height="186" fill="url(#loc-interior)"/>
+              <rect x="362" y="452" width="326" height="186" fill="#1a1205" class="loc-interior-dark"/>
+              <!-- espejo con bombillas -->
+              <rect x="456" y="476" width="132" height="104" rx="4" fill="#5c4204" stroke="#2a1d02" stroke-width="5"/>
+              <rect x="462" y="482" width="120" height="92" fill="#8a6a1a" opacity=".55"/>
+              <g class="loc-bulbs" fill="#FFF3C4">
+                <circle cx="462" cy="470" r="4"/><circle cx="484" cy="470" r="4"/><circle cx="506" cy="470" r="4"/><circle cx="528" cy="470" r="4"/><circle cx="550" cy="470" r="4"/><circle cx="572" cy="470" r="4"/>
+                <circle cx="450" cy="492" r="4"/><circle cx="450" cy="516" r="4"/><circle cx="450" cy="540" r="4"/><circle cx="594" cy="492" r="4"/><circle cx="594" cy="516" r="4"/><circle cx="594" cy="540" r="4"/>
+              </g>
+              <!-- repisa con productos -->
+              <rect x="610" y="520" width="66" height="5" fill="#2a1d02"/>
+              <g fill="#1d1404"><rect x="616" y="496" width="10" height="24" rx="2"/><rect x="630" y="502" width="8" height="18" rx="2"/><rect x="642" y="492" width="12" height="28" rx="3"/><rect x="658" y="500" width="9" height="20" rx="2"/></g>
+              <rect x="610" y="566" width="66" height="5" fill="#2a1d02"/>
+              <g fill="#1d1404"><rect x="618" y="546" width="14" height="20" rx="3"/><rect x="638" y="540" width="9" height="26" rx="2"/><rect x="652" y="550" width="16" height="16" rx="3"/></g>
+              <!-- lámpara colgante -->
+              <path d="M400 452v38" stroke="#1d1404" stroke-width="2"/><path d="M386 490h28l-6 12h-16z" fill="#1d1404"/>
+              <!-- silla de barbero -->
+              <g class="loc-chair">
+                <rect x="512" y="508" width="22" height="12" rx="4" fill="url(#loc-chair)"/>
+                <path d="M498 522q0-6 6-6h38q6 0 6 6v44h-50z" fill="url(#loc-chair)"/>
+                <path d="M490 566h66q6 0 6 6v8h-78v-8q0-6 6-6z" fill="url(#loc-chair)"/>
+                <path d="M484 552h18v20h-18zM544 552h18v20h-18z" fill="#141414"/>
+                <rect x="482" y="548" width="22" height="6" rx="3" fill="#2a2a2a"/><rect x="542" y="548" width="22" height="6" rx="3" fill="#2a2a2a"/>
+                <path d="M514 580h18l4 36h-26z" fill="#c9c9c9"/>
+                <path d="M514 580h6l-2 36h-8z" fill="#fff" opacity=".5"/>
+                <rect x="500" y="598" width="46" height="5" rx="2" fill="#bdbdbd"/>
+                <ellipse cx="523" cy="620" rx="36" ry="7" fill="#d6d6d6"/>
+                <ellipse cx="523" cy="618" rx="36" ry="5" fill="#9e9e9e"/>
+                <path d="M500 522q0-4 4-4h38q4 0 4 4" stroke="#FFC917" stroke-width="1.5" fill="none" opacity=".8"/>
+              </g>
+              <!-- reflejos del cristal -->
+              <path d="M380 452L440 452L370 638L362 638Z" fill="#fff" opacity=".08"/>
+              <path d="M600 452L618 452L548 638L530 638Z" fill="#fff" opacity=".06"/>
+            </g>
+            <path d="M525 452v186" stroke="#0b0b0b" stroke-width="6" opacity="0"/>
+            <rect x="352" y="638" width="346" height="12" fill="#1f1c18"/>
+            <!-- tijeras en el cristal -->
+            <g transform="translate(372 600) scale(.9)" fill="none" stroke="#0b0b0b" stroke-width="2.4" opacity=".55"><circle cx="9" cy="24" r="4"/><circle cx="23" cy="24" r="4"/><path d="M12 21L26 5M20 21L6 5"/></g>
+            <!-- puerta -->
+            <rect x="716" y="452" width="104" height="198" fill="#0b0b0b"/>
+            <rect x="726" y="462" width="84" height="110" fill="url(#loc-interior)" class="loc-door-glass"/>
+            <rect x="726" y="462" width="84" height="110" fill="#1a1205" class="loc-interior-dark"/>
+            <path d="M740 462l-14 40v-40z" fill="#fff" opacity=".1"/>
+            <rect x="726" y="582" width="84" height="58" fill="#141414"/>
+            <rect x="796" y="560" width="6" height="30" rx="2" fill="url(#loc-chrome)"/>
+            <!-- poste de barbería (solo se mueven las franjas) -->
+            <g transform="translate(846 446)"><g class="loc-pole">
+              <rect x="-10" y="70" width="10" height="8" fill="#2a2a2a"/>
+              <circle cx="17" cy="-18" r="7" fill="url(#loc-chrome)"/>
+              <path d="M-2 -2Q-2 -14 17 -14Q36 -14 36 -2Z" fill="url(#loc-chrome)"/>
+              <rect x="-4" y="-4" width="42" height="7" rx="2" fill="url(#loc-chrome)"/>
+              <g transform="translate(0 3)" clip-path="url(#loc-pole-clip)">
+                <rect class="loc-pole__stripes" x="0" y="-88" width="34" height="264" fill="url(#loc-stripes)"/>
+                <rect x="0" y="0" width="34" height="150" fill="url(#loc-glass-shade)"/>
+              </g>
+              <rect x="-4" y="152" width="42" height="12" rx="3" fill="url(#loc-chrome)"/>
+              <ellipse class="loc-pole__halo" cx="17" cy="78" rx="60" ry="100" fill="url(#loc-halo)"/>
+            </g></g>
+          </g>
+
+          <!-- 6. Acera, calle y reflejos -->
+          <g class="loc-l loc-l--street">
+            <rect x="-10" y="650" width="1220" height="40" fill="#151310"/>
+            <rect x="-10" y="688" width="1220" height="8" fill="#24211c"/>
+            <rect x="-10" y="696" width="1220" height="70" fill="#0a0a0a"/>
+            <path class="loc-spill" d="M330 650H900L1000 760H230Z" fill="url(#loc-spill)"/>
+            <g class="loc-lane" fill="#FFC917" opacity=".55"><rect x="40" y="730" width="90" height="6"/><rect x="230" y="730" width="90" height="6"/><rect x="420" y="730" width="90" height="6"/><rect x="610" y="730" width="90" height="6"/><rect x="800" y="730" width="90" height="6"/><rect x="990" y="730" width="90" height="6"/></g>
+            <ellipse class="loc-puddle" cx="525" cy="716" rx="120" ry="9" fill="#FFC917" opacity=".18"/>
+          </g>
+
+          <!-- 7. Trazo de máquina, pinceladas y destellos -->
+          <path class="loc-clipper" d="M-20 688C200 676 420 694 640 684S1000 676 1220 688" fill="none" stroke="#FFC917" stroke-width="5" stroke-linecap="round" pathLength="1"/>
+          <path class="loc-brush loc-brush--a" d="M40 120c80-26 170-30 250-14l-8 18c-74-12-158-8-234 14z" fill="#FFC917"/>
+          <path class="loc-brush loc-brush--b" d="M880 700c90-22 190-26 300-8l-8 20c-98-14-190-10-284 10z" fill="#FFC917"/>
+          <g class="loc-sparks">
+            <use href="#loc-spark" x="392" y="274" width="22" height="22"/>
+            <use href="#loc-spark" x="806" y="380" width="16" height="16"/>
+            <use href="#loc-spark" x="848" y="420" width="20" height="20"/>
+            <use href="#loc-spark" x="640" y="460" width="14" height="14"/>
+            <use href="#loc-spark" x="300" y="280" width="12" height="12"/>
+          </g>
+        </svg>
+        <div class="loc__bars" aria-hidden="true"><span></span><span></span></div>
+        <span class="loc__sweep" aria-hidden="true"></span>
+      </div>
+
+      <div class="container loc__content">
+        <header class="loc__head">
+          <p class="svc-head__tag loc__tag"><span>Ubicación</span> <span class="svc-head__num">/ 03</span></p>
+          <h2 class="loc__title" id="loc-title"><span class="loc__title-brush" aria-hidden="true"></span><span class="loc__title-text">Encuéntranos</span></h2>
+          <p class="loc__lead">Te esperamos en La Suite Barber Studio.</p>
+        </header>
+        <div class="loc__card">
+          <svg class="loc__pin" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c-8.3 0-15 6.5-15 14.6C9 29.5 24 44 24 44s15-14.5 15-25.4C39 10.5 32.3 4 24 4z"/><circle cx="24" cy="18.5" r="5.5"/></svg>
+          <div class="loc__card-body">
+            <p class="loc__name">La Suite <span>Barber Studio</span></p>
+            <p class="loc__hint">Abre la ruta en Google Maps desde tu ubicación.</p>
+          </div>
+          <a class="btn-cta loc__maps" href="https://maps.app.goo.gl/cNTwZrvhzhhv5v2x9" target="_blank" rel="noopener" data-loc-maps>
+            <span>Abrir en Google Maps</span>
+            <svg class="btn-cta__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner reveal">
+      <p class="footer__brand">La Suite <span>Barber Studio</span></p>
+      <p class="footer__slogan">Estilo · Cuidado · Confianza</p>
+      <a class="btn-cta btn-cta--sm" href="#servicios" data-book><span>Reservar cita</span></a>
+      <p class="footer__legal">© <span data-year></span> La Suite Barber Studio</p>
+    </div>
+  </footer>
+
+  <!-- Hoja de pago Nequi (se rellena desde js/config.js) -->
+  <div class="sheet" id="nequi-sheet" role="dialog" aria-modal="true" aria-labelledby="nequi-title" hidden data-sheet>
+    <div class="sheet__backdrop" data-sheet-close></div>
+    <div class="sheet__panel">
+      <p class="sheet__title" id="nequi-title">Pagar con Nequi</p>
+      <p class="sheet__number" data-nequi-number></p>
+      <div class="sheet__actions">
+        <button class="btn-cta btn-cta--sm" type="button" data-copy><span>Copiar número</span></button>
+        <button class="sheet__close" type="button" data-sheet-close>Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>

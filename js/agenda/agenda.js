@@ -7,7 +7,7 @@
 import { createStore } from './store.js';
 import { validateStep } from './validation.js';
 import { getServiceByName } from './services.js';
-import { createBooking, IS_DEMO } from './data/repository.js';
+import { createBooking, refreshBlocks, IS_DEMO } from './data/repository.js';
 import { mountProgress } from './ui/progress.js';
 import { mountServicePicker } from './ui/service-picker.js';
 import { mountCalendar, isSelectableDate } from './ui/calendar-view.js';
@@ -39,6 +39,15 @@ export function initAgenda() {
   }
   root.classList.toggle('is-demo', IS_DEMO);
 
+  // días bloqueados por la barbería: se vuelven a leer y se repinta el calendario
+  const syncBlocks = () => refreshBlocks()
+    .then(() => {
+      const { date, phase } = store.get();
+      if (date && phase === 'editing' && !isSelectableDate(date)) store.set({ date: null, time: null });
+      renderCalendar(store.get(), { force: true });
+    })
+    .catch((err) => console.warn('[Agenda] bloqueos', err));
+
   /* ---------- Componentes ---------- */
   const msg = $('[data-bk-msg]');
   const say = (text, tone = 'warn') => {
@@ -69,6 +78,7 @@ export function initAgenda() {
   const captchaBox = $('[data-bk-captcha]');
   const captcha = createCaptcha(captchaBox, { onChange: (t) => { if (t && /anti-spam/.test($('[data-bk-msg]')?.textContent || '')) say(''); } });
   const form = mountClientForm($('[data-bk-form]'), { onChange: (data) => store.set(data) });
+  syncBlocks();
 
   const actions = $('[data-bk-actions]');
   const backBtn = $('[data-bk-back]');
@@ -140,6 +150,7 @@ export function initAgenda() {
     const dir = n > s.step ? 1 : -1;
     store.set({ step: n });
     showStep(n, dir);
+    if (n === 2) syncBlocks();
     if (n === 5 && !IS_DEMO) captcha.mount();
   }
 
@@ -179,6 +190,12 @@ export function initAgenda() {
       showStep(3, -1);
       slots.reload();
       say('Esa hora ya empezó. Elige otra hora, por favor.');
+    } else if (res.code === 'BLOCKED') {
+      store.set({ time: null, step: 3 });
+      showStep(3, -1);
+      slots.reload();
+      syncBlocks();
+      say('La barbería ya no atiende en ese horario. Elige otra hora o fecha.');
     } else if (res.code === 'LIMIT') {
       say('Este número ya tiene el máximo de reservas activas. Si necesitas otra, escríbenos por WhatsApp.');
     } else if (res.code === 'IP_LIMIT') {

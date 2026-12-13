@@ -360,3 +360,56 @@ a { color: var(--yellow); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* ---------- Pestañas y disponibilidad ---------- */
+.adm-view { display: grid; gap: 20px; min-width: 0; }
+.adm-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-width: 460px; margin-top: 8px; padding: 5px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.adm-tab { min-height: 46px; border: 0; border-radius: 5px; background: transparent; font-family: var(--font-cond); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; transition: background-color 0.2s, color 0.2s; }
+.adm-tab[aria-selected="true"] { background: var(--yellow); color: var(--black); }
+.av-card { display: grid; gap: 14px; align-content: start; min-width: 0; padding: 18px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.av.is-saving { pointer-events: none; opacity: 0.6; }
+.av-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.av-head .adm-icon-btn { font-size: 1.5rem; line-height: 1; }
+.av-head .adm-icon-btn:disabled { opacity: 0.3; cursor: default; }
+.av-month, .av-title { margin: 0; font: 400 1.7rem/1.1 var(--font-display); letter-spacing: 0.03em; text-transform: uppercase; }
+.av-title::first-letter { text-transform: uppercase; }
+.av-weekdays, .av-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.av-weekdays { text-align: center; color: var(--dim); font: 600 0.72rem var(--font-cond); letter-spacing: 0.1em; text-transform: uppercase; }
+.av-day { position: relative; min-height: 46px; padding: 0; border: 1.5px solid transparent; border-radius: 6px; background: rgba(255,255,255,0.05); font-weight: 600; transition: transform 0.15s, background-color 0.2s; }
+.av-day:hover:not(:disabled) { background: rgba(255,201,23,0.16); }
+.av-day:active:not(:disabled) { transform: scale(0.94); }
+.av-day:disabled { opacity: 0.25; cursor: default; }
+.av-day b { position: absolute; top: 2px; right: 3px; min-width: 16px; padding: 0 3px; border-radius: 8px; background: var(--white); color: var(--black); font-size: 0.66rem; line-height: 16px; }
+.av-day.is-today span { text-decoration: underline; text-underline-offset: 4px; }
+.av-day.is-partial { box-shadow: inset 0 -5px 0 var(--yellow); }
+.av-day.is-closed { background: var(--red); color: var(--black); }
+.av-day.is-selected { border-color: var(--yellow); box-shadow: 0 0 0 2px var(--yellow); }
+.av-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; color: var(--dim); font-size: 0.8rem; }
+.av-legend .k::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; }
+.av-legend .k--closed::before { background: var(--red); }
+.av-legend .k--partial::before { background: var(--yellow); }
+.av-legend .k--count::before { background: var(--white); border-radius: 50%; }
+.av-summary { margin: -6px 0 0; color: var(--dim); }
+.av-hours { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+.av-hour { display: grid; gap: 2px; min-height: 62px; padding: 8px 10px; text-align: left; border: 1.5px solid; border-radius: 6px; background: transparent; transition: transform 0.15s, background-color 0.2s; }
+.av-hour:active { transform: scale(0.96); }
+.av-hour__time { font: 700 1rem var(--font-cond); letter-spacing: 0.04em; }
+.av-hour__state { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.78rem; }
+.av-hour.is-free { border-color: rgba(127,224,160,0.5); }
+.av-hour.is-free .av-hour__state { color: var(--green); }
+.av-hour.is-booked { border-color: var(--yellow); background: rgba(255,201,23,0.14); }
+.av-hour.is-booked .av-hour__state { color: var(--yellow); }
+.av-hour.is-blocked { border-color: var(--red); background: rgba(255,107,87,0.14); }
+.av-hour.is-blocked .av-hour__state { color: var(--red); }
+.av-range { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.av-range__wide { grid-column: 1 / -1; }
+.av-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.av-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-left: 4px solid var(--yellow); background: rgba(255,255,255,0.04); }
+.av-item.is-full { border-left-color: var(--red); }
+.av-item div { display: grid; min-width: 0; }
+.av-item strong { text-transform: capitalize; }
+.av-item span { color: var(--dim); font-size: 0.86rem; }
+.av-empty { margin: 0; color: var(--dim); }
+@media (max-width: 420px) { .av-range { grid-template-columns: 1fr; } .av-hours { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .av { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } .av[hidden] { display: none; } }
+.av-day.is-partial.is-selected { box-shadow: inset 0 -5px 0 var(--yellow), 0 0 0 2px var(--yellow); }

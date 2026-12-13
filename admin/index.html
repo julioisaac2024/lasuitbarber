@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Panel · La Suite Barber Studio</title>
+  <title>Panel de administración</title>
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0a0a0a">
@@ -172,14 +172,16 @@
       </header>
 
       <main class="adm-main">
-        <p class="adm-alert" data-captcha-warning hidden>
-          <strong>CAPTCHA en modo de prueba.</strong> La verificación anti-spam usa las claves de prueba de Cloudflare y deja pasar a cualquiera. Configura las claves reales (ver documentación, sección N).
-        </p>
 
         <section class="adm-hello">
           <p class="adm-hello__kicker" data-today-label></p>
-          <h1 class="adm-hello__title">Reservas</h1>
+          <nav class="adm-tabs" role="tablist" aria-label="Secciones">
+            <button class="adm-tab" type="button" role="tab" data-tab="bookings" aria-selected="true">Reservas</button>
+            <button class="adm-tab" type="button" role="tab" data-tab="availability" aria-selected="false">Disponibilidad</button>
+          </nav>
         </section>
+
+        <div class="adm-view" data-view-panel="bookings">
 
         <section class="adm-stats" aria-label="Estadísticas">
           <article class="adm-stat adm-stat--hero" data-stat="today">
@@ -228,6 +230,45 @@
 
         <p class="adm-count" data-count aria-live="polite"></p>
         <section class="adm-list" data-list aria-label="Reservas"></section>
+        </div>
+
+        <div class="adm-view av" data-view-panel="availability" hidden>
+          <section class="av-card" aria-label="Calendario">
+            <div class="av-head">
+              <button class="adm-icon-btn" type="button" data-av-prev aria-label="Mes anterior">‹</button>
+              <h2 class="av-month" data-av-month></h2>
+              <button class="adm-icon-btn" type="button" data-av-next aria-label="Mes siguiente">›</button>
+            </div>
+            <div class="av-weekdays" aria-hidden="true"><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span></div>
+            <div class="av-grid" data-av-grid></div>
+            <p class="av-legend"><span class="k k--closed">Día bloqueado</span><span class="k k--partial">Horas bloqueadas</span><span class="k k--count">Nº de reservas</span></p>
+          </section>
+
+          <section class="av-card" data-av-panel aria-label="Horas del día">
+            <h2 class="av-title" data-av-title></h2>
+            <p class="av-summary" data-av-summary aria-live="polite"></p>
+            <div class="av-hours" data-av-hours></div>
+            <label class="adm-field"><span>Motivo al bloquear (opcional, privado)</span><input type="text" maxlength="120" data-av-reason></label>
+            <button class="adm-btn adm-btn--block" type="button" data-av-day-toggle></button>
+            <button class="adm-btn adm-btn--ghost adm-btn--block" type="button" data-av-enable-all hidden>Habilitar las horas bloqueadas</button>
+          </section>
+
+          <section class="av-card" aria-labelledby="av-range-title">
+            <h2 class="av-title" id="av-range-title">Vacaciones y descansos</h2>
+            <form class="av-range" data-av-range>
+              <label class="adm-field"><span>Desde</span><input type="date" name="from" required></label>
+              <label class="adm-field"><span>Hasta</span><input type="date" name="to"></label>
+              <label class="adm-field av-range__wide"><span>Motivo (opcional)</span><input type="text" name="reason" maxlength="120" placeholder="Vacaciones"></label>
+              <button class="adm-btn adm-btn--danger" type="submit" value="block">Bloquear fechas</button>
+              <button class="adm-btn adm-btn--ghost" type="submit" value="enable">Habilitar fechas</button>
+            </form>
+          </section>
+
+          <section class="av-card" aria-labelledby="av-list-title">
+            <h2 class="av-title" id="av-list-title">Bloqueos activos</h2>
+            <ul class="av-list" data-av-list></ul>
+          </section>
+        </div>
       </main>
     </div>
   </div>

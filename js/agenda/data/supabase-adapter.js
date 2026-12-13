@@ -16,7 +16,7 @@
  * Misma forma de respuesta que data/demo-adapter.js.
  */
 import { SUPABASE, DEFAULT_HOURS } from '../config.js';
-import { weekday } from '../calendar.js';
+import { weekday, toISO } from '../calendar.js';
 
 const REST = `${SUPABASE.URL}/rest/v1`;
 const HEADERS = { apikey: SUPABASE.PUBLISHABLE_KEY, 'Content-Type': 'application/json', Accept: 'application/json' };
@@ -32,6 +32,8 @@ async function request(path, { method = 'GET', body } = {}) {
 }
 const rpc = (fn, args) => request(`rpc/${fn}`, { method: 'POST', body: args });
 
+const addMonths = (d, n) => new Date(d.getFullYear(), d.getMonth() + n, d.getDate());
+
 /* Horario: se carga una vez (7 filas). Mientras llega se usa DEFAULT_HOURS (el mismo horario). */
 let schedule = null;
 const hoursBetween = (first, last) => {
@@ -45,10 +47,26 @@ export const ready = request('business_hours?select=weekday,first_slot,last_slot
   })
   .catch((err) => { console.warn('[Agenda] No se pudo leer el horario; se usa el horario por defecto.', err); });
 
-/** Horas de inicio de bloque ese día ([] = sin atención). */
+/* Bloqueos del administrador: fecha → 'all' (día cerrado) o Set de horas. */
+let blocks = new Map();
+export async function refreshBlocks() {
+  const today = toISO(new Date());
+  const rows = await rpc('get_blocks', { p_from: today, p_to: toISO(addMonths(new Date(), 3)) });
+  const next = new Map();
+  for (const { date, slot } of rows) {
+    if (!slot) next.set(date, 'all');
+    else if (next.get(date) !== 'all') next.set(date, (next.get(date) || new Set()).add(slot));
+  }
+  blocks = next;
+}
+export const blocksReady = refreshBlocks().catch((err) => console.warn('[Agenda] No se pudieron leer los bloqueos.', err));
+
+/** Horas que se pueden ofrecer ese día ([] = sin atención). Las bloqueadas no aparecen. */
 export function getDaySchedule(dateISO) {
-  if (!schedule) return [...DEFAULT_HOURS];
-  return [...(schedule[weekday(dateISO)] || [])];
+  const hours = schedule ? schedule[weekday(dateISO)] || [] : DEFAULT_HOURS;
+  const block = blocks.get(dateISO);
+  if (block === 'all') return [];
+  return hours.filter((h) => !block?.has(h));
 }
 
 /** Horas con reserva activa ese día (sin datos personales). */

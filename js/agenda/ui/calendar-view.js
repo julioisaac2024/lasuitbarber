@@ -106,8 +106,8 @@ export function mountCalendar(el, { onSelect }) {
 
   paint();
 
-  return function render({ date }) {
-    if (date === selected) return;
+  return function render({ date }, { force = false } = {}) {
+    if (date === selected) { if (force) paint(); return; }
     selected = date;
     if (date) { const d = fromISO(date); view = { year: d.getFullYear(), month: d.getMonth() }; }
     paint();

@@ -669,3 +669,11 @@ Cambiar la caducidad (ejemplo 30 min): `update private.settings set pending_ttl_
 - `privacidad.html` (política Ley 1581, enlazada desde el pie y el formulario) y casilla de autorización obligatoria en el paso 4 de la agenda. La Edge Function rechaza reservas sin `consent: true`.
 - La autorización no se guarda en una columna propia: se deduce de que la función la exige.
 - El texto es una base: falta que el dueño confirme el nombre legal o NIT del responsable, un correo de contacto y el plazo de conservación.
+
+## P. PANEL CON DISPONIBILIDAD (2026-12-12)
+- Migración `20261212230000_bloqueos_disponibilidad.sql` (aplicada): tabla `blocks` (día completo u hora), `get_blocks`, `admin_set_availability`, `admin_delete_booking`; `get_booked_slots`, `create_booking_secure` (código `BLOCKED`) y `admin_stats` respetan los bloqueos.
+- Panel `/admin`: pestañas Reservas y Disponibilidad, actualización cada 8 s, eliminar canceladas o vencidas.
+- Bloquear no cancela reservas ya hechas: el panel avisa cuántas quedan.
+- Administrador autorizado: la cuenta creada por el dueño en Supabase Auth.
+- Probado: reglas en la base (transacción revertida), reserva real desde la web + confirmar/cancelar/eliminar (datos de prueba borrados), interfaz del panel con respuestas simuladas. No probado: inicio de sesión real (no se usó la contraseña).
+- CAPTCHA: sigue con las claves de prueba de Cloudflare (`captcha_secret` 1x000…).

@@ -7,30 +7,22 @@
  *   · admin_stats()       → comprueba admin
  */
 import { signIn, signOut, currentUser, rpc, select, AuthError, ApiError } from './api.js';
+import { TZ, todayISO, addDays, fmtTime, fmtDay, esc } from './util.js';
+import { createAvailability } from './availability.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const TZ = 'America/Bogota';
 const root = $('.adm');
 
-/* ---------- Utilidades de fecha (hora de Colombia) ---------- */
-const isoInTZ = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
-const todayISO = () => isoInTZ(new Date());
-const addDays = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const fmtDate = (iso) => {
   const t = todayISO();
   if (iso === t) return 'Hoy';
   if (iso === addDays(t, 1)) return 'Mañana';
   if (iso === addDays(t, -1)) return 'Ayer';
-  return new Intl.DateTimeFormat('es-CO', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
-};
-const fmtTime = (hhmm) => {
-  const [h] = hhmm.split(':').map(Number);
-  return `${((h + 11) % 12) + 1}:00 ${h < 12 ? 'a. m.' : 'p. m.'}`;
+  return fmtDay(iso);
 };
 const fmtStamp = (ts) => new Intl.DateTimeFormat('es-CO', { timeZone: TZ, day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date(ts));
 const money = (n) => `$${Number(n).toLocaleString('es-CO')}`;
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const phoneFmt = (p) => p.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3');
 const startOf = (b) => new Date(`${b.date}T${b.slot_start.slice(0, 5)}:00-05:00`); // Colombia: UTC-5 sin horario de verano
 
@@ -69,7 +61,7 @@ function toast(text, tone = 'ok') {
   el.className = `adm-toast${tone === 'error' ? ' adm-toast--error' : ''}`;
   el.textContent = text;
   $('[data-toasts]').appendChild(el);
-  setTimeout(() => { el.classList.add('is-out'); setTimeout(() => el.remove(), 320); }, 3200);
+  setTimeout(() => { el.classList.add('is-out'); setTimeout(() => el.remove(), 320); }, Math.max(3200, text.length * 70));
 }
 
 /* ---------- Arranque: ¿hay sesión? ¿es admin? ---------- */
@@ -129,8 +121,23 @@ $$('[data-logout]').forEach((b) => b.addEventListener('click', async () => {
   show('login');
 }));
 
+/* ---------- Secciones ---------- */
+function setView(view) {
+  state.view = view;
+  $$('[data-tab]').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === view)));
+  $$('[data-view-panel]').forEach((p) => { p.hidden = p.dataset.viewPanel !== view; });
+  if (view === 'availability') { availability.reset(); availability.load(); }
+}
+function reload() { return state.view === 'availability' ? availability.load() : refresh(); }
+
+function handleError(err, message = 'No pudimos actualizar. Revisa tu conexión.') {
+  if (err instanceof AuthError || err?.status === 401) { stopTimers(); show('login'); loginError('Tu sesión terminó. Vuelve a entrar.'); return; }
+  if (err?.status === 403 || err?.code === '42501') { stopTimers(); boot(); return; }
+  toast(message, 'error');
+}
+
 /* ---------- Panel ---------- */
-const state = { filter: 'today', search: '', bookings: [], stats: null, open: new Set(), loading: false };
+const state = { view: 'bookings', filter: 'today', search: '', bookings: [], stats: null, open: new Set(), loading: false, signature: '' };
 let refreshTimer = 0;
 let tickTimer = 0;
 let searchTimer = 0;
@@ -142,9 +149,11 @@ function openApp() {
   show('app');
   $('[data-user-email]').textContent = currentUser()?.email || '';
   $('[data-today-label]').textContent = new Intl.DateTimeFormat('es-CO', { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+  setView('bookings');
   refresh(true);
   stopTimers();
-  refreshTimer = setInterval(() => { if (!document.hidden) refresh(); }, 30000);
+  // actualización en vivo: solo se vuelve a dibujar si algo cambió
+  refreshTimer = setInterval(() => { if (!document.hidden) reload(); }, 8000);
   tickTimer = setInterval(tickCountdowns, 1000);
 }
 
@@ -179,17 +188,17 @@ async function refresh(first = false) {
   const seq = ++loadSeq;
   const btn = $('[data-refresh]');
   btn.classList.add('is-spinning');
+  if (first) state.signature = '';
   if (first) $('[data-list]').innerHTML = '<div class="adm-skel"></div><div class="adm-skel"></div><div class="adm-skel"></div>';
   try {
     const [stats, bookings] = await Promise.all([rpc('admin_stats'), select(query())]);
     if (seq !== loadSeq) return; // llegó una respuesta más nueva
     renderStats(stats);
     state.bookings = bookings;
-    renderList();
+    const signature = JSON.stringify([state.filter, state.search, todayISO(), bookings.map((b) => [b, actionsFor(b).length])]);
+    if (signature !== state.signature) { state.signature = signature; renderList(); }
   } catch (err) {
-    if (err instanceof AuthError || err?.status === 401) { stopTimers(); show('login'); loginError('Tu sesión terminó. Vuelve a entrar.'); return; }
-    if (err?.status === 403 || err?.code === '42501') { stopTimers(); boot(); return; }
-    toast('No pudimos actualizar. Revisa tu conexión.', 'error');
+    handleError(err);
   } finally {
     if (seq === loadSeq) btn.classList.remove('is-spinning');
   }
@@ -198,7 +207,6 @@ async function refresh(first = false) {
 function renderStats(s) {
   const prev = state.stats;
   state.stats = s;
-  $('[data-captcha-warning]').hidden = !s.captchaTestMode;
   for (const key of ['today', 'pending', 'confirmed', 'cancelled', 'freeToday']) {
     const card = $(`[data-stat="${key}"]`);
     const el = $('[data-num]', card);
@@ -230,6 +238,7 @@ function actionsFor(b) {
   if (['confirmed', 'no_show'].includes(b.status) && started) a.push(['complete', 'Atendida', ICONS.star, 'bk__act--complete']);
   if (['confirmed', 'completed'].includes(b.status) && started) a.push(['no_show', 'No asistió', ICONS.ghost, 'bk__act--noshow']);
   if (['pending', 'confirmed'].includes(b.status)) a.push(['cancel', 'Cancelar', ICONS.x, 'bk__act--cancel']);
+  if (['cancelled', 'expired'].includes(b.status)) a.push(['delete', 'Eliminar', ICONS.x, 'bk__act--cancel']);
   return a;
 }
 
@@ -314,8 +323,12 @@ async function loadHistory(cardEl, id) {
 
 /* ---------- Acciones ---------- */
 const dialog = $('[data-cancel-dialog]');
-function askCancel(b) {
+function askCancel(b, remove = false) {
   return new Promise((resolve) => {
+    $('#cancel-title').textContent = remove ? '¿Eliminar esta reserva?' : '¿Cancelar esta reserva?';
+    $('.adm-dialog__note').textContent = remove ? 'Se borra para siempre, junto con su historial. No se puede deshacer.' : 'El horario quedará libre para otra persona. La reserva queda en el historial como cancelada.';
+    $('[data-cancel-reason]').closest('.adm-field').hidden = remove;
+    $('[data-cancel-yes]').textContent = remove ? 'Sí, eliminar' : 'Sí, cancelar';
     $('[data-cancel-summary]').textContent = `${b.customer_name} · ${b.service_name} · ${fmtDate(b.date)} ${fmtTime(b.slot_start.slice(0, 5))}`;
     const reason = $('[data-cancel-reason]');
     reason.value = '';
@@ -326,7 +339,7 @@ function askCancel(b) {
   });
 }
 
-const DONE_TEXT = { confirm: 'Reserva confirmada.', cancel: 'Reserva cancelada: el horario quedó libre.', complete: 'Marcada como atendida.', no_show: 'Marcada como no asistió.' };
+const DONE_TEXT = { confirm: 'Reserva confirmada.', cancel: 'Reserva cancelada: el horario quedó libre.', complete: 'Marcada como atendida.', no_show: 'Marcada como no asistió.', delete: 'Reserva eliminada.' };
 
 $('[data-list]').addEventListener('click', async (e) => {
   const cardEl = e.target.closest('.bk');
@@ -354,15 +367,19 @@ $('[data-list]').addEventListener('click', async (e) => {
     if (!answer) return;
     note = answer.reason;
   }
+  if (action === 'delete' && !(await askCancel(b, true))) return;
   $$('[data-act]', cardEl).forEach((x) => { x.disabled = true; });
   try {
-    const res = await rpc('admin_set_status', { p_booking: id, p_action: action, p_note: note });
+    const res = action === 'delete'
+      ? await rpc('admin_delete_booking', { p_booking: id })
+      : await rpc('admin_set_status', { p_booking: id, p_action: action, p_note: note });
     if (res?.ok) { toast(DONE_TEXT[action]); cardEl.classList.add('is-leaving'); }
     else toast(ERR[res?.code] || 'No se pudo cambiar el estado.', 'error');
   } catch (err) {
     if (err instanceof AuthError || err?.status === 401) { show('login'); return; }
     toast(err?.code === '42501' ? 'Tu cuenta no tiene permiso para esta acción.' : 'No se pudo cambiar el estado. Revisa tu conexión.', 'error');
   }
+  state.signature = '';
   refresh();
 });
 
@@ -379,7 +396,9 @@ $('[data-search]').addEventListener('input', (e) => {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(() => { state.search = e.target.value.trim().slice(0, 40); refresh(); }, 300);
 });
-$('[data-refresh]').addEventListener('click', () => refresh());
-document.addEventListener('visibilitychange', () => { if (!document.hidden && root.dataset.view === 'app') refresh(); });
+$('[data-refresh]').addEventListener('click', () => reload());
+$$('[data-tab]').forEach((t) => t.addEventListener('click', () => { setView(t.dataset.tab); reload(); }));
+document.addEventListener('visibilitychange', () => { if (!document.hidden && root.dataset.view === 'app') reload(); });
+const availability = createAvailability($('[data-view-panel="availability"]'), { toast, onError: handleError });
 
 boot();

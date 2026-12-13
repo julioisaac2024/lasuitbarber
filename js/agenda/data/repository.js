@@ -18,12 +18,19 @@ export const IS_DEMO = adapter === demoAdapter;
 /** ¿Se atiende ese día? (para pintar el calendario sin pedir la ocupación de cada día) */
 export const isDayOpen = (dateISO) => adapter.getDaySchedule(dateISO).length > 0;
 
+/** Vuelve a leer los días y horas que el administrador ha bloqueado. */
+export async function refreshBlocks() {
+  await adapter.blocksReady;
+  await adapter.refreshBlocks?.();
+}
+
 /** Horas ocupadas de una fecha. */
 export const getBookedSlots = (dateISO) => adapter.getBookedSlots(dateISO);
 
 /** Disponibilidad de una fecha: bloques con estado available | booked | unavailable. */
 export async function getAvailability(dateISO, now = new Date()) {
   await adapter.ready;
+  await refreshBlocks();
   const hours = adapter.getDaySchedule(dateISO);
   if (!hours.length) return { open: false, slots: [] };
   const booked = await adapter.getBookedSlots(dateISO);

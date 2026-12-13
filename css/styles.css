@@ -2464,6 +2464,7 @@ em { font-style: normal; }
   transition: transform 0.2s ease, filter 0.3s ease;
 }
 .bk-share__wa .bk-i { width: 26px; height: 26px; stroke-width: 1.9; }
+a.bk-share__wa { text-decoration: none; }
 .bk-share__wa:disabled { filter: saturate(0.3) brightness(0.6); cursor: progress; }
 .bk-share__wa:not(:disabled)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%); transform: translate3d(-120%, 0, 0); animation: ctaShine 3.6s var(--ease-out) 1s infinite; pointer-events: none; }
 .bk-share__wa:not(:disabled):active { transform: scale(0.97); }

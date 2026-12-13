@@ -76,16 +76,6 @@ export async function signIn(email, password) {
   return session.user;
 }
 
-/* ---------- Verificación en dos pasos (app autenticadora) ---------- */
-export const listFactors = async () => (await authed('/auth/v1/user'))?.factors || [];
-export const enrollTotp = () => authed('/auth/v1/factors', { method: 'POST', body: { factor_type: 'totp', friendly_name: 'Panel' } });
-export const removeFactor = (id) => authed(`/auth/v1/factors/${id}`, { method: 'DELETE' });
-export async function verifyTotp(factorId, code) {
-  const challenge = await authed(`/auth/v1/factors/${factorId}/challenge`, { method: 'POST', body: {} });
-  const data = await authed(`/auth/v1/factors/${factorId}/verify`, { method: 'POST', body: { challenge_id: challenge.id, code } });
-  save(fromTokenResponse(data));
-}
-
 export async function signOut() {
   const token = session?.access_token;
   save(null);

@@ -277,7 +277,7 @@ export function initAgenda() {
   downloadBtn.addEventListener('click', () => {
     if (!card.blob) return;
     downloadBlob(card.blob, card.fileName);
-    hint('Imagen descargada. Puedes adjuntarla en WhatsApp con el botón «Abrir WhatsApp».');
+    hint('Imagen descargada. Puedes adjuntarla en WhatsApp con el botón «Confirmar por WhatsApp».');
   }, { signal });
 
   nextBtn.addEventListener('click', () => {

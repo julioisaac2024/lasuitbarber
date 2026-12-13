@@ -24,6 +24,7 @@ export function createAvailability(el, { toast, onError }) {
     const rows = state.blocks.filter((b) => b.date === iso);
     return { full: rows.some((b) => !b.slot), slots: new Set(rows.filter((b) => b.slot).map((b) => b.slot.slice(0, 5))), reason: rows.find((b) => b.reason)?.reason || '' };
   };
+  const isPast = (iso, hour) => new Date(`${iso}T${hour}:00-05:00`) <= new Date();
   const activeBookings = (iso) => state.bookings.filter((b) => b.date === iso
     && (b.status !== 'pending' || !b.expires_at || new Date(b.expires_at) > Date.now()));
 
@@ -37,6 +38,12 @@ export function createAvailability(el, { toast, onError }) {
       ]);
       if (my !== seq) return;
       state.hours = hours;
+      // al abrir, si hoy ya no quedan horas, se muestra mañana
+      if (!state.opened) {
+        state.opened = true;
+        const next = addDays(state.day, 1);
+        if (hoursOf(state.day).every((h) => isPast(state.day, h)) && next.slice(0, 7) === state.month) state.day = next;
+      }
       const signature = JSON.stringify([state.month, state.day, todayISO(), blocks, bookings, new Date().getHours()]);
       if (signature === state.signature) return;
       Object.assign(state, { blocks, bookings, signature });
@@ -68,7 +75,7 @@ export function createAvailability(el, { toast, onError }) {
     const taken = new Map(activeBookings(iso).map((b) => [b.slot_start.slice(0, 5), b]));
     const hours = hoursOf(iso);
     $('[data-av-title]').textContent = fmtDay(iso, { weekday: 'long', day: 'numeric', month: 'long' });
-    const free = full ? 0 : hours.filter((h) => !slots.has(h) && !taken.has(h)).length;
+    const free = full ? 0 : hours.filter((h) => !slots.has(h) && !taken.has(h) && !isPast(iso, h)).length;
     $('[data-av-summary]').textContent = full
       ? `Día bloqueado${reason ? ` · ${reason}` : ''}. Los clientes no pueden reservar.`
       : `${free} libres · ${taken.size} reservadas · ${slots.size} bloqueadas`;
@@ -82,6 +89,9 @@ export function createAvailability(el, { toast, onError }) {
       const b = taken.get(h);
       const cls = blocked ? 'is-blocked' : b ? 'is-booked' : 'is-free';
       const text = blocked ? (b ? 'Bloqueada · con reserva' : 'Bloqueada') : b ? `${b.status === 'pending' ? 'Pendiente' : 'Reservada'} · ${esc(b.customer_name)}` : 'Libre';
+      if (isPast(iso, h)) {
+        return `<button type="button" class="av-hour is-past" disabled><span class="av-hour__time">${fmtTime(h)}</span><span class="av-hour__state">${b ? esc(b.customer_name) : 'Ya pasó'}</span></button>`;
+      }
       const hint = blocked ? 'Tocar para habilitar' : 'Tocar para bloquear';
       return `<button type="button" class="av-hour ${cls}" data-hour="${h}" data-blocked="${!blocked}" title="${hint}">
         <span class="av-hour__time">${fmtTime(h)}</span><span class="av-hour__state">${text}</span></button>`;

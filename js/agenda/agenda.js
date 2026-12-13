@@ -70,7 +70,10 @@ export function initAgenda() {
       // si la hora elegida dejó de estar libre, se descarta
       const { time } = store.get();
       if (time && !list.some((s) => s.time === time && s.state === 'available')) {
+        const { step, phase } = store.get();
+        if (phase !== 'editing') return;
         store.set({ time: null });
+        if (step > 3) { store.set({ step: 3 }); showStep(3, -1); }
         say('La hora que habías elegido ya no está disponible. Elige otra.');
       }
     },
@@ -79,6 +82,17 @@ export function initAgenda() {
   const captcha = createCaptcha(captchaBox, { onChange: (t) => { if (t && /anti-spam/.test($('[data-bk-msg]')?.textContent || '')) say(''); } });
   const form = mountClientForm($('[data-bk-form]'), { onChange: (data) => store.set(data) });
   syncBlocks();
+
+  // mientras el cliente elige, se vuelve a leer la disponibilidad (bloqueos y reservas nuevas)
+  const live = () => {
+    const { step, phase } = store.get();
+    if (document.hidden || phase !== 'editing') return;
+    if (step === 2) syncBlocks();
+    else if (step > 2) slots.refresh();
+  };
+  const liveTimer = setInterval(live, 8000);
+  signal.addEventListener('abort', () => clearInterval(liveTimer));
+  document.addEventListener('visibilitychange', live, { signal });
 
   const actions = $('[data-bk-actions]');
   const backBtn = $('[data-bk-back]');
@@ -151,6 +165,7 @@ export function initAgenda() {
     store.set({ step: n });
     showStep(n, dir);
     if (n === 2) syncBlocks();
+    if (n === 3) slots.refresh();
     if (n === 5 && !IS_DEMO) captcha.mount();
   }
 

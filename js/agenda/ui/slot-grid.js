@@ -37,6 +37,30 @@ export function mountSlotGrid(el, { onSelect, onAvailability }) {
     }).join('');
   }
 
+  function showEmpty(open, slots) {
+    const none = !open || !slots.some((s) => s.state === 'available');
+    grid.hidden = none && !slots.length;
+    empty.hidden = !none;
+    if (none) empty.innerHTML = `${ICON.info}<span>${open ? 'No quedan horas disponibles este día. Prueba con otra fecha.' : 'Este día no hay atención. Prueba con otra fecha.'}</span>`;
+  }
+
+  /* Relee la disponibilidad sin parpadeo y solo repinta si algo cambió. */
+  async function refresh() {
+    const { date } = current;
+    if (!date || grid.getAttribute('aria-busy') === 'true') return;
+    const my = token;
+    let result;
+    try { result = await getAvailability(date); } catch { return; }
+    if (my !== token || date !== current.date) return;
+    const key = (list) => list.map((s) => `${s.time}:${s.state}`).join();
+    if (key(result.slots) === key(current.slots)) return;
+    current.slots = result.slots;
+    showEmpty(result.open, result.slots);
+    grid.classList.remove('is-fresh');
+    paintSlots();
+    onAvailability?.(result.slots);
+  }
+
   async function load(date) {
     const my = ++token;
     current = { ...current, date, slots: [] };
@@ -61,11 +85,7 @@ export function mountSlotGrid(el, { onSelect, onAvailability }) {
     grid.setAttribute('aria-busy', 'false');
     current.slots = slots;
     onAvailability?.(slots);
-    if (!open || !slots.some((s) => s.state === 'available')) {
-      grid.hidden = !slots.length;
-      empty.hidden = false;
-      empty.innerHTML = `${ICON.info}<span>${open ? 'No quedan horas disponibles este día. Prueba con otra fecha.' : 'Este día no hay atención. Prueba con otra fecha.'}</span>`;
-    }
+    showEmpty(open, slots);
     grid.classList.add('is-fresh');
     paintSlots();
   }
@@ -89,5 +109,6 @@ export function mountSlotGrid(el, { onSelect, onAvailability }) {
       if (time !== current.time) { current.time = time; paintSlots(); }
     },
     reload() { if (current.date) load(current.date); },
+    refresh,
   };
 }

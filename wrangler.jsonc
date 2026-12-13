@@ -1,0 +1,7 @@
+// Configuración de Cloudflare: solo se publica dist/ (la web), nunca la documentación ni las herramientas.
+{
+  "name": "lasuitbarber",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "node tools/build-dist.mjs" },
+  "assets": { "directory": "dist" }
+}
